@@ -180,12 +180,12 @@
         </statement>
         <hint>
             <p>
-                impossible.
+                Consider a cofactor expnasion down the column of zeros.
             </p>
         </hint>
         <solution>
             <p>
-                Solution Text
+                <emph> Impossible </emph>. A cofactor expansion across a column of zeros gives <m> \det{A} = 0 </m>.
             </p>
         </solution>
     </task>
@@ -198,12 +198,12 @@
         </statement>
         <hint>
             <p>
-                impossible.
+                The <m> U </m> in an <m> LU </m>-factorization is always an echelon form of <m> A </m>.
             </p>
         </hint>
         <solution>
             <p>
-                Solution Text
+                <emph> Impossible </emph>. Since <m>U</m> is an echelon form of <m>A</m>, if <m>U</m> is invertible, then <m>A</m> is also invertible.
             </p>
         </solution>
     </task>
@@ -216,12 +216,12 @@
         </statement>
         <hint>
             <p>
-                Possible.
+                Play around with some non-square matrices.
             </p>
         </hint>
         <solution>
             <p>
-                Solution Text
+                <emph> Possible </emph>. Consider the matrices <m>A = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \end{bmatrix}</m> and <m>B = \begin{bmatrix} 1 \amp 0 \\ 0 \amp 1 \\ 0 \amp 0 \end{bmatrix}</m>. Then <m>AB = I_2</m>, which is invertible, but <m>A</m> is not a square matrix.
             </p>
         </solution>
     </task>
@@ -234,12 +234,12 @@
         </statement>
         <hint>
             <p>
-                Impossible.
+                Use the Rank-Nullity Theorem.
             </p>
         </hint>
         <solution>
             <p>
-                Solution Text. 
+                <emph> Impossible </emph>. By the Rank-Nullity Theorem, we have <m>\text{dim}(\text{Col}(A)) + \text{dim}(\text{Nul}(A)) = 3</m>. If <m>\text{Col}(A) = \text{Nul}(A)</m>, then <m>\text{dim}(\text{Col}(A)) = \text{dim}(\text{Nul}(A))</m>, which implies that <m>2\text{dim}(\text{Col}(A)) = 3</m>, which is impossible since the dimension of a subspace must be an integer.
             </p>
         </solution>
     </task>
@@ -267,29 +267,27 @@
         </ol>
 
     </statement>
-    <hint>
-        <p>
-            Options (a) and (d) are correct
-        </p>
-    </hint>
     <solution>
         <p>
-            Option (a) is correct.
+            Options (a) and (d) are correct.
         </p>
         <p>
-            Option (b) is incorrect.
+            Option (a) is correct. If the columns of <m> A </m> span <m> \R^n </m>, then the columns of <m> A </m> are linearly independent, which implies that <m> A </m> is invertible.
         </p>
         <p>
-            Option (c) is incorrect.
+            Option (b) is incorrect. The set of solutions of <m> A \vec{x} = \vec{0} </m> is always a subspace of <m> \R^n </m>, regardless of whether <m> A </m> is invertible or not.
         </p>
         <p>
-            Option (d) is correct.
+            Option (c) is incorrect. Consider <m> A = 0 </m> as an explicit counterexample.
+        </p>
+        <p>
+            Option (d) is correct. If <m> A^T A</m> is invertible, then <m> \det(A^T A) \neq 0 </m>. But since <m> \det(A^T A) = \det(A^T)\det(A) = \det(A)\det(A) = (\det(A))^2 </m>, this implies that <m> (\det(A))^2 \neq 0 </m> or <m> \det(A) \neq 0 </m>, which implies that <m> A </m> is invertible.
         </p>
          <p>
-            Option (e) is incorrect.
+            Option (e) is incorrect. Once again, consider <m> A = 0 </m> as an explicit counterexample.
         </p>
          <p>
-            Option (f) is incorrect.
+            Option (f) is incorrect. If <m> A </m> has zero as an eigenvalue, then <m> \det(A - 0I) = \det(A) = 0 </m>, which implies that <m> A </m> is not invertible.
         </p>
     </solution>
 </problem>
@@ -300,44 +298,54 @@
     <problem workspace="3in">
     <statement>
         <p>        
-            (3 points) Suppose <m>A</m> is an <m>n \times n</m> matrix which has eigenvalues <m>\lambda_1</m> and <m>\lambda_2</m> with associated eigenvectors <m>\vec{v_1}</m> and <m>\vec{v_2}</m> respectively. Fill in the circle next to the statements which must be <m>\textbf{true}</m>.
+            (3 points) Suppose <m>A</m> is an <m>n \times n</m> matrix which has eigenvalues <m>\lambda_1</m> and <m>\lambda_2</m> with associated eigenvectors <m>\vec{v}_1</m> and <m>\vec{v}_2</m> respectively. Fill in the circle next to the statements which must be <m>\textbf{true}</m>.
 
             <m>\textit{Select all that apply}</m>
         </p>
         
         <ol marker="(a)">
-            <li>If <m>\vec{v_1} = \vec{v_2}</m>, then <m>\lambda_1 = \lambda_2</m>.</li>
-            <li>If <m>\lambda_1 = \lambda_2</m>, then <m>\vec{v_1} = \vec{v_2}</m>.</li>
-            <li>If <m>\lambda_1 \neq \lambda_2</m>, then <m>\{ \vec{v_1}, \vec{v_2} \}</m> are linearly independent.</li>
-            <li>If <m>\lambda_1 = \lambda_2</m>, then <m>\vec{v_1} + \vec{v_2}</m> is an eigenvector of <m>A</m>.</li>
+            <li>If <m>\vec{v}_1 = \vec{v}_2</m>, then <m>\lambda_1 = \lambda_2</m>.</li>
+            <li>If <m>\lambda_1 = \lambda_2</m>, then <m>\vec{v}_1 = \vec{v}_2</m>.</li>
+            <li>If <m>\lambda_1 \neq \lambda_2</m>, then <m>\{ \vec{v}_1, \vec{v}_2 \}</m> are linearly independent.</li>
+            <li>If <m>\lambda_1 = \lambda_2</m>, then <m>\vec{v}_1 + \vec{v}_2</m> is an eigenvector of <m>A</m>.</li>
             <li>The value <m>\lambda_1</m> is an eigenvalue of <m>A^2</m>.</li>
-            <li>The vector <m>\vec{v_2}</m> is an eigenvectors of <m>A^2</m>.</li>
+            <li>The vector <m>\vec{v}_2</m> is an eigenvectors of <m>A^2</m>.</li>
         </ol>
 
     </statement>
     <hint>
         <p>
-            Options (a), (c) and (f) are correct
+            Option (a) is claiming that an eigenvector has only one eigenvalue. Option (b) is claiming that an eigenvalue has only one eigenvector. Option (c) is claiming that distinct eigenvalues have distinct eigenvectors. Option (d) is claiming that the sum of two eigenvectors is an eigenvector. 
         </p>
     </hint>
     <solution>
         <p>
-            Option (a) is correct.
+            Options (a), (c) and (f) are correct
         </p>
         <p>
-            Option (b) is incorrect.
+            Option (a) is correct. From the definition, it is clear that an eigenvector has only one eigenvalue.
         </p>
         <p>
-            Option (c) is correct.
+            Option (b) is incorrect. Every eigenvalue corresponds to many different eigenvectors. For example, if <m>\vec{v}</m> is an eigenvector of <m>A</m> with eigenvalue <m>\lambda</m>, then <m>2\vec{v}</m> is also an eigenvector of <m>A</m> with eigenvalue <m>\lambda</m>. (Why?)
         </p>
         <p>
-            Option (d) is incorrect.
+            Option (c) is correct. Distinct eigenvalues correspond to linearly independent eigenvectors. This fact is a Theorem in Section 5.1 of the Notes, but a proof is not immediately obvious.
         </p>
         <p>
-            Option (e) is incorrect.
+            Option (d) is incorrect. Consider <m> \vec{v}_2 = -\vec{v}_1 </m> as an explicit counterexample.
         </p>
         <p>
-            Option (f) is correct.
+            Option (e) is incorrect. If <m> A = \begin{bmatrix} 2 \amp 0 \\ 0 \amp 2 \end{bmatrix} </m>, then <m> \lambda_1 = 2 </m> is an eigenvalue of <m> A </m>, but <m> \lambda_1 = 2 </m> is not an eigenvalue of <m> A^2 = \begin{bmatrix} 4 \amp 0 \\ 0 \amp 4 \end{bmatrix} </m>.
+        </p>
+        <p>
+            Option (f) is correct. If <md>A \vec{v}_2 = \lambda_2 \vec{v}_2</md>, then
+        </p>
+        <p>
+            <md>
+            A^2 \vec{v}_2 = A(A \vec{v}_2) = A(\lambda_2 \vec{v}_2) \\ = \lambda_2 (A \vec{v}_2) = \lambda_2 (\lambda_2 \vec{v}_2) = \lambda_2^2 \vec{v}_2
+            </md>
+            
+            Therefore, <m>\vec{v}_2</m> is an eigenvector of <m>A^2</m> with eigenvalue <m>\lambda_2^2</m>. This also shows that the claim of Option (e) holds if and only if <m> \lambda = 0,1 </m>.
         </p>
 
     </solution>
