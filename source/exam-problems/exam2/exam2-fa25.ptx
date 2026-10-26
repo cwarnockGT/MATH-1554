@@ -365,16 +365,26 @@
                 
             </p>
         </statement>
-        <hint>
-            <p>
-                <md>
-                    \mathcal{B} = \left\{ \begin{bmatrix} -4 \\ 3 \\ 1 \\0 \end{bmatrix}, \begin{bmatrix} -1 \\ 0 \\ 0 \\ 1 \end{bmatrix} \right\}
-                </md>
-            </p>
-        </hint>
         <solution>
             <p>
-                Solution text 
+                We observe that <m> \mathcal{S} </m> is the null space of the matrix <m> A = \begin{bmatrix} 1 \amp 1 \amp 1 \amp 1 \\ 1 \amp 2 \amp -2 \amp 1 \\ 2 \amp 3 \amp -1 \amp 1 \end{bmatrix} </m>. So we row reduce <m> A </m> to echelon form
+            </p>
+            <p>
+                <md>
+                    \begin{bmatrix} 1 \amp 1 \amp 1 \amp 1 \\ 1 \amp 2 \amp -2 \amp 1 \\ 2 \amp 3 \amp -1 \amp 1 \end{bmatrix} 
+                    \sim
+                    \begin{bmatrix} 1 \amp 0 \amp 4 \amp 1 \\ 0 \amp 1 \amp -3 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \end{bmatrix}
+                </md>
+            </p>
+            <p>
+                and it suffices to pick two linearly independent vectors in <m> \Nul{A} </m>. One can check that
+            </p>
+            <p>
+                <md>
+                    \vec{v}_1 = \begin{bmatrix} -4 \\ 3 \\ 1 \\ 0 \end{bmatrix}, \vec{v}_2 = \begin{bmatrix} -1 \\ 0 \\ 0 \\ 1 \end{bmatrix}
+                </md>
+
+                are such solutions, and thus <m> \mathcal{B} = \{ \vec{v}_1, \vec{v}_2 \} </m> is a basis for <m> S </m>. Alternatively, write the solution to the system of equations in parametric vector form and read off a basis from the free variables.
             </p>
         </solution>
     </problem>
@@ -386,20 +396,19 @@
             <p>    
                 (4 points) Suppose <m>\text{det} \begin{pmatrix} a \amp b \amp c \\ d \amp e \amp f \\ g \amp h \amp i \end{pmatrix} = 3.</m> Find the determinant of the matrices below.
 
-                <md> A = \begin{pmatrix} a \amp b \amp a + 2b \\ d \amp e \amp d + 2 e \\ g \amp h \amp g+2h \end{pmatrix}, B = \begin{pmatrix} d \amp e \amp f \\ g \amp h \amp i \\ a \amp b \amp c \end{pmatrix}, C = \begin{pmatrix} a \amp b \amp c \\ 3d + g \amp 3e + h \amp 3f + i \\ g \amp h \amp i \end{pmatrix} </md>
-
+                <md> A = \begin{pmatrix} a \amp b \amp a + 2b \\ d \amp e \amp d + 2 e \\ g \amp h \amp g+2h \end{pmatrix} </md> <md> B = \begin{pmatrix} d \amp e \amp f \\ g \amp h \amp i \\ a \amp b \amp c \end{pmatrix} </md> <md> C = \begin{pmatrix} a \amp b \amp c \\ 3d + g \amp 3e + h \amp 3f + i \\ g \amp h \amp i \end{pmatrix} </md>
+            </p>
+            <sidebyside widths="60% 40%">
+            <p></p>
+            <p>
                 <m>\text{det}(A) = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b \end{bmatrix}$}$ }</m>     <m>\text{det}(B) = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b \end{bmatrix}$}$ }</m>     <m>\text{det}(C) = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b \end{bmatrix}$}$ }</m>
                 
             </p>
+            </sidebyside>
         </statement>
-        <hint>
-            <p>
-                <m>\text{det}(A) =0</m>, <m>\text{det}(B) =3</m>, <m>\text{det}(C) =9</m>
-            </p>
-        </hint>
         <solution>
             <p>
-                Solution text
+                <m> \det{A} = 0 </m> because the columns are linearly dependent. <m> \det{B} = -3 </m> because <m> B </m> is obtained from <m> A </m> by a row swap, which changes the sign of the determinant. <m> \det{C} = 3 </m> because <m> C </m> is obtained from <m> A </m> by a row replacementwhich does not change the determinant.
             </p>
         </solution>
     </problem>
@@ -416,14 +425,20 @@
         </statement>
         <hint>
             <p>
-                <m>
-                    X = BA^{-1} + C^{-1}
-                </m>
+                Be care with the order of the matrices when you do your algebra. We do not have commutativity of matrix multiplication.
             </p>
         </hint>
         <solution>
             <p>
-                Solution text 
+                <md>
+                    <mrow> AB^{-1}(X - C^{-1}) = I_n </mrow>
+
+                    <mrow> B^{-1}(X - C^{-1}) = A^{-1} </mrow>
+
+                    <mrow> X - C^{-1} = B A^{-1} </mrow>
+
+                    <mrow> X = B A^{-1} + C^{-1} </mrow>
+                </md>
             </p>
         </solution>
     </problem>
@@ -443,22 +458,19 @@
                 (3 points) Let <m>A = \begin{bmatrix} 1 \amp 2 \amp 0 \\ 0 \amp 4 \amp 0 \\ 0 \amp 2 \amp 0 \end{bmatrix}</m>. Find the characteristic polynomial of A.
 
                 <md>
-                    p(\lambda) = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b \\ c \\ d \\ e  \end{bmatrix}$}$ }
+                    p(\lambda) = \framebox{$\phantom{$\begin{bmatrix} a \amp \amp a \amp \amp a \amp \\ b \\ b \end{bmatrix}$}$ }
                 </md>
                 
                 
             </p>
         </statement>
-        <hint>
-            <p>
-                <md>
-                    p(\lambda) = -\lambda ( 1 - \lambda)(4 - \lambda)
-                </md>
-            </p>
-        </hint>
         <solution>
             <p>
-                Solution text
+                <md>
+                    <mrow>p(\lambda) = \det{(A - \lambda I)} = \begin{vmatrix} 1 - \lambda \amp 2 \amp 0 \\ 0 \amp 4 - \lambda \amp 0 \\ 0 \amp 2 \amp -\lambda \end{vmatrix}</mrow>
+                    <mrow> = (1 - \lambda)\begin{vmatrix} 4 - \lambda \amp 0 \\ 2 \amp -\lambda \end{vmatrix} </mrow>
+                    <mrow> = (1 - \lambda)(4 - \lambda)(-\lambda)</mrow>
+                </md>
             </p>
         </solution>
         </problem>
@@ -471,7 +483,7 @@
                 (3 points) Let <m>T : \mathbb{R}^2 \rightarrow \mathbb{R}^2</m> be the transformation with the standard matrix <m>\begin{bmatrix} 3 \amp 4 \\ 2 \amp 2 \end{bmatrix}</m>. Let <m>S</m> be the parallelogram <m>\mathcal{S}</m> with vertices <m>(1,1), (0,2), (3,2), (2,3).</m> Find the area of <m>\mathcal{S}</m> and <m>T^{-1} (S)</m>..
             
             <md>
-                \text{Area}(S) = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b \end{bmatrix}$}$ }, \text{Area}(T^{-1}(\mathcal{S})) = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b \\ c \\ d \\ e  \end{bmatrix}$}$ }
+                \text{Area}(S) = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b \end{bmatrix}$}$ } \qquad \text{Area}(T^{-1}(\mathcal{S})) = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b \\ c \\ d \\ e  \end{bmatrix}$}$ }
             </md>
             
             </p>
@@ -480,15 +492,19 @@
 
         <hint>
             <p>
-                <md>
-                    \text{Area}(S) = 3, \text{Area}(T^{-1}(\mathcal{S})) = \frac{3}{2}
-                </md>
-                
+                For any closed shape <m> S </m> in <m> \R^n </m>, the area of <m> T(S) </m> where <m> T: \R^n \to \R^n </m> with standard matrix <m>A</m> is given by <m>|\det(A)| \text{Area}(S) </m>.
             </p>
         </hint>
         <solution>
             <p>
-                Solution text
+                Translating the parallelogram <m>\mathcal{S}</m> by the vector <m>\begin{pmatrix} -1 \\ -1 \end{pmatrix}</m> gives the parallelogram with vertices <m>(0,0), (-1,1), (2,1), (1,2)</m>. The area of this parallelogram is then given by
+                <md>
+                    \text{Area}(\mathcal{S}) = \left| \det \left(\begin{bmatrix} -1 \amp 2 \\ 1 \amp 1 \end{bmatrix} \right) \right| = 3
+                </md>
+                The area of <m>T^{-1}(\mathcal{S})</m> is given by
+                <md>
+                    \text{Area}(T^{-1}(\mathcal{S})) = |\det(A^{-1})| \cdot \text{Area}(\mathcal{S}) = \frac{\text{Area}(\mathcal{S})}{|\det(A)|} = \frac{3}{2}
+                </md>  
             </p>
         </solution>
     </problem>
@@ -533,25 +549,35 @@
     </latex-image>
   </image>
 </figure>
-
-                <md>P = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \amp a \amp a \amp a \amp a \\ b  \\ c \end{bmatrix}$}$ }</md>
+            </p>
+            <sidebyside widths = "50% 50%">
+            <p></p>
+            <p>
+                <md>P = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \amp a \amp a \\ b  \\ c \end{bmatrix}$}$ }</md>
                 <md>\vec{q} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \amp a \\ b  \\ c \end{bmatrix}$}$ }</md>
                 <md>\vec{l} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \amp a \\ b  \\ c \end{bmatrix}$}$ }</md>
             </p>
+            </sidebyside>
             
         </statement>
-        <hint>
-            <p>
-                <md>P = \begin{bmatrix}  0.6 \amp 0.1 \\ 0.4 \amp 0.9 \end{bmatrix}</md>
-
-                <md>\vec{q} = \begin{bmatrix}  0.2 \\ 0.8 \end{bmatrix}</md>
-
-                <md>\vec{l} = \begin{bmatrix}  2 \\ 8 \end{bmatrix}</md>
-            </p>
-        </hint>
         <solution>
             <p>
-                Solution text 
+                By our column stochastic convention, we have
+                <md>
+                    P = \begin{bmatrix} 0.6 \amp 0.1 \\ 0.4 \amp 0.9 \end{bmatrix}
+                </md>
+                To find the steady state probability vector <m>\vec{q}</m>, we find a probability vector in <m> \text{Nul}(P - I_2) </m>. We have
+                <md>
+                    P - I_2 = \begin{bmatrix} -0.4 \amp 0.1 \\ 0.4 \amp -0.1 \end{bmatrix}
+                </md>
+                and we observe a nonzero vector in the null space is <m>\begin{bmatrix} 1 \\ 4 \end{bmatrix}</m>. Normalizing this vector gives the steady state probability vector
+                <md>
+                    \vec{q} = \frac{1}{5} \begin{bmatrix} 1 \\ 4 \end{bmatrix} = \begin{bmatrix} 0.2 \\ 0.8 \end{bmatrix}
+                </md>
+                Finally, the limit of the sequence <m>P^k \vec{u}</m> as <m>k</m> tends to infinity is given by
+                <md>
+                    \vec{l} = \lim_{k \to \infty} P^k \vec{u} = (7 + 3) \vec{q} = \begin{bmatrix} 2 \\ 8 \end{bmatrix}
+                </md>
             </p>
         </solution>
     </problem>
@@ -582,16 +608,29 @@
             </p>
             
         </statement>
-        <hint>
-            <p>
-                <md>L = \begin{bmatrix}1 \amp 0 \amp 0 \\ 3 \amp 1 \amp 0 \\ 2 \amp -1 \amp 1</md> \end{bmatrix}
-                <md>U = \begin{bmatrix}1 \amp 2 \amp 4 \\ 0 \amp 2 \amp 2 \\ 0 \amp 0 \amp -3</md> \end{bmatrix}
-
-            </p>
-        </hint>
         <solution>
+           <p>
+                We build the LU factorization step by step.
+            </p>
             <p>
-                Solution text 
+                <md>
+                    A = \begin{bmatrix} 1 \amp 2 \amp 4 \\ 3 \amp 8 \amp 14 \\ 2 \amp 2 \amp 3 \end{bmatrix} = \begin{bmatrix} 1 \amp 0 \amp 0 \\  \amp 1 \amp 0 \\  \amp  \amp 1 \end{bmatrix} \begin{bmatrix} 1 \amp 2 \amp 4 \\ 3 \amp 8 \amp 14 \\ 2 \amp 2 \amp 3 \end{bmatrix}
+                </md>
+                <md>
+                    \overset{R_2 - 3R_1 \to R_2}{{\large \sim}} \begin{bmatrix} 1 \amp 0 \amp 0 \\ 3 \amp 1 \amp 0 \\ \amp \amp 1 \end{bmatrix} \begin{bmatrix} 1 \amp 2 \amp 4 \\ 0 \amp 2 \amp 2 \\ 2 \amp 2 \amp 3 \end{bmatrix}
+                </md>
+                <md>
+                    \overset{R_3 - 2R_1 \to R_3}{{\large \sim}} \begin{bmatrix} 1 \amp 0 \amp 0 \\ 3 \amp 1 \amp 0 \\ 2 \amp  \amp 1 \end{bmatrix} \begin{bmatrix} 1 \amp 2 \amp 4 \\ 0 \amp 2 \amp 2 \\ 0 \amp -2 \amp -5 \end{bmatrix}
+                </md>
+                <md>
+                    \overset{R_3 + R_2 \to R_3}{{\large \sim}} \begin{bmatrix} 1 \amp 0 \amp 0 \\ 3 \amp 1 \amp 0 \\ 2 \amp -2 \amp 1 \end{bmatrix} \begin{bmatrix} 1 \amp 2 \amp 4 \\ 0 \amp 2 \amp 2 \\ 0 \amp 0 \amp -3 \end{bmatrix}
+                </md>
+            </p>
+            <p>
+                So the LU factorization of <m> A </m> is
+                <md>
+                    L = \begin{bmatrix} 1 \amp 0 \amp 0 \\ 3 \amp 1 \amp 0 \\ 2 \amp -2 \amp 1 \end{bmatrix}, \quad U = \begin{bmatrix} 1 \amp 2 \amp 4 \\ 0 \amp 2 \amp 2 \\ 0 \amp 0 \amp -3 \end{bmatrix}
+                </md>
             </p>
         </solution>
     </problem>
@@ -603,10 +642,10 @@
             <p>
                 (6 points) Show your work in the space below and put your answer in the boxes.
 
-                Suppose <m>A \in \mathbb{R}^{3 \times 3}</m> has eigenvalues <m>\lambda_1 = 3, \lambda_2 = 1,</m> and <m>\lambda_3 = 0</m>. Let <m>\vec{v_1}, \vec{v_2}</m>, and <m>\vec{v_3}</m> be eigenvectors corresponding to <m>\lambda_1, \lambda_2, </m> and <m>\lambda_3,</m> respectively:
+                Suppose <m>A \in \mathbb{R}^{3 \times 3}</m> has eigenvalues <m>\lambda_1 = 3, \lambda_2 = 1,</m> and <m>\lambda_3 = 0</m>. Let <m>\vec{v}_1, \vec{v}_2</m>, and <m>\vec{v}_3</m> be eigenvectors corresponding to <m>\lambda_1, \lambda_2, </m> and <m>\lambda_3,</m> respectively:
 
                 <md>
-                    \vec{v_1} = \begin{pmatrix}1 \\ -1 \\ 0\end{pmatrix},\vec{v_2} = \begin{pmatrix}4 \\ -3 \\ 0\end{pmatrix},\vec{v_3} = \begin{pmatrix}-1 \\ 1 \\ 1\end{pmatrix},
+                    \vec{v}_1 = \begin{pmatrix}1 \\ -1 \\ 0\end{pmatrix},\vec{v}_2 = \begin{pmatrix}4 \\ -3 \\ 0\end{pmatrix},\vec{v}_3 = \begin{pmatrix}-1 \\ 1 \\ 1\end{pmatrix},
                 </md>
                 
                 Write the answers to each of the following parts in the designated boxes given below
@@ -615,56 +654,42 @@
         <ol marker="(a)">
             <li>What is the dimension of the null space of <m>A - I_3</m>?</li>
             <li>What is <m>\text{det}(A)</m>?</li>
-            <li>If <m>\vec{w} = \vec{v_1} - 3\vec{v_2} + 4\vec{v_3}</m>, what is <m>A\vec{w}? \textit{ You may leave your answer in terms of } \vec{v_1}, \vec{v_2}, \vec{v_3}</m>.</li>
-            <li>Note that <m>\mathcal{B} = \{ \vec{v_1}, \vec{v_2}, \vec{v_3} \}</m> is a basis for <m>\mathbb{R}^3</m>. What is <m>[\vec{w}]_{\mathcal{B}}</m></li>
+            <li>If <m>\vec{w} = \vec{v}_1 - 3\vec{v}_2 + 4\vec{v}_3</m>, what is <m>A\vec{w}? \textit{ You may leave your answer in terms of } \vec{v}_1, \vec{v}_2, \vec{v}_3</m>.</li>
+            <li>Note that <m>\mathcal{B} = \{ \vec{v}_1, \vec{v}_2, \vec{v}_3 \}</m> is a basis for <m>\mathbb{R}^3</m>. What is <m>[\vec{w}]_{\mathcal{B}}</m></li>
         </ol>
-
-        <p>
-            <md>
-                \text{(a) dim Null} (A-I_3) = \framebox{$\phantom{$\begin{bmatrix} a \amp a  \\ b \end{bmatrix}$}$ }
-            </md>
-
-            <md>
-                \text{(b) det}(A) = \framebox{$\phantom{$\begin{bmatrix} a \amp a  \\ b \end{bmatrix}$}$ }
-            </md>
-
-            <md>
-                \text{(c) }A \vec{w} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b \\ c \\ d \\ e  \end{bmatrix}$}$ }
-            </md>
-            
-            <md>
-                \text{(d) } [\vec{w}]_{\mathcal{B}} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b \\ c \\ d \\ e  \end{bmatrix}$}$ }
-            </md>
-            
-        </p>
-            
-        </statement>
-        <hint>
+        <sidebyside widths = "50% 50%">
+            <p></p>
             <p>
                 <md>
-                    \text{(a) dim Null} (A-I_3) = 1
+                    \text{(a) dim Null} (A-I_3) = \framebox{$\phantom{$\begin{bmatrix} a \\ b \end{bmatrix}$}$ }
                 </md>
 
                 <md>
-                    \text{(b) det}(A) = 0
+                    \text{(b) det}(A) = \framebox{$\phantom{$\begin{bmatrix} a \amp a  \\ b \end{bmatrix}$}$ }
                 </md>
 
                 <md>
-                    \text{(c) }A \vec{w} = 3 \vec{v_1} - 3 \vec{v_2}
+                    \text{(c) }A \vec{w} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b \\ c \\ d \\ e  \end{bmatrix}$}$ }
                 </md>
-
+                
                 <md>
-                    \text{(d) } [\vec{w}]_{\mathcal{B}} = \begin{bmatrix} 1 \\ -3 \\ 4 \end{bmatrix}
+                    \text{(d) } [\vec{w}]_{\mathcal{B}} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b \\ c \\ d \\ e  \end{bmatrix}$}$ }
                 </md>
-                
-                
-                
-                
             </p>
-        </hint>
+        </sidebyside>
+        </statement>
         <solution>
             <p>
-                Solution text 
+                (a) Since <m> A </m> is <m> 3 \times 3 </m> and has three distinct eigenvalues, each eigenvalue has multiplicity one. Therefore, the dimension of the null space of <m> A - I_3 </m> (the geometric multiplicity of <m> \lambda_2 = 1 </m>) is <m> 1 </m>.
+            </p>
+            <p>
+                (b) The determinant of <m> A </m> is the product of its eigenvalues, so <m> \det(A) = 3 \cdot 1 \cdot 0 = 0 </m>.
+            </p>
+            <p>
+                (c) Since <m> \vec{w} = \vec{v}_1 - 3\vec{v}_2 + 4\vec{v}_3 </m>, we have <m> A\vec{w} = A\vec{v}_1 - 3A\vec{v}_2 + 4A\vec{v}_3 = 3\vec{v}_1 - 3\vec{v}_2 + 0 \cdot \vec{v}_3 = 3\vec{v}_1 - 3\vec{v}_2 </m>.
+            </p>
+            <p>
+                (d) The coordinates of <m> \vec{w} </m> with respect to the basis <m> \mathcal{B} </m> are given by the coefficients in the linear combination. In other words, because <m> \vec{w} = 1\vec{v}_1 - 3\vec{v}_2 + 4\vec{v}_3 </m>, we have <m> [\vec{w}]_{\mathcal{B}} = \begin{bmatrix} 1 \\ -3 \\ 4 \end{bmatrix} </m>.
             </p>
         </solution>
     </problem>
