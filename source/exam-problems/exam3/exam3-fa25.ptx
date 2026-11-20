@@ -20,14 +20,14 @@
             <em>True &#160;  / &#160;  False</em>: &#160; If <m>U</m> and <m>V</m> are orthogonal <m>n \times n</m> matrices, then <m>UV</m> is also an othogonal <m>n \times n</m> matrix.
         </p>
     </statement>
-    <answer>
+    <hint>
         <p>
-            True.
+            A square matrix <m> M </m> is orthogonal if and only if <m>M^TM = I</m>.
         </p>
-    </answer>
+    </hint>
     <solution>
         <p>
-            Solution text
+            <emph> True</emph>. If <m>U</m> and <m>V</m> are orthogonal, then <m>(UV)^T(UV) = V^TU^TUV = V^TI V = I</m>, so <m>UV</m> is also orthogonal.
         </p>
     </solution>
     </task>
@@ -35,17 +35,17 @@
     <task workspace="true">
         <statement>
             <p>
-                <em>True &#160;  / &#160;  False</em>: &#160; Any set of vectors <m>\{ \vec{v_1},\vec{v_2}, \dots , \vec{v_n}\}</m> in <m>\mathbb{R}^n</m> can be transformed into an orthogonal basis for <m>\mathbb{R}^n</m> using the Gram-Schmidt process.
+                <em>True &#160;  / &#160;  False</em>: &#160; Any set of vectors <m>\{ \vec{v}_1,\vec{v}_2, \dots , \vec{v}_n\}</m> in <m>\mathbb{R}^n</m> can be transformed into an orthogonal basis for <m>\mathbb{R}^n</m> using the Gram-Schmidt process.
             </p>
         </statement>
-        <answer>
+        <hint>
             <p>
-                False.
+                Make a picture of the vectors in <m>\mathbb{R}^n</m>.
             </p>
-        </answer>
+        </hint>
         <solution>
             <p>
-                Solution text
+                <emph> False</emph>. The Gram-Schmidt process can only be successfully applied to linearly independent sets of vectors.
             </p>    
         </solution>
     </task>
@@ -56,14 +56,17 @@
                 <em>True &#160;  / &#160;  False</em>: &#160; If <m>W</m> is an <m>m</m>-dimensional subspace of <m>\mathbb{R}^n</m>, then <m>\text{dim}(W^{\perp}) = n-m</m>.
             </p>
         </statement>
-        <answer>
+        <hint>
             <p>
-                True
+                If <m>W</m> is a subspace of <m>\mathbb{R}^n</m>, then <m>\text{dim}(W) + \text{dim}(W^{\perp}) = n</m>.
             </p>
-        </answer>
+        </hint>
         <solution>
             <p>
-                Solution text
+                <emph> True</emph>. Since <m>W</m> is an <m>m</m>-dimensional subspace of <m>\mathbb{R}^n</m>, then <m> \operatorname{dim}(W) + \operatorname{dim}(W^{\perp}) = n</m>.
+            </p>
+            <p>
+                Therefore, <m>\operatorname{dim}(W^{\perp}) = n - \operatorname{dim}(W) = n - m</m>.
             </p>
         </solution>
     </task>
@@ -74,11 +77,11 @@
                 <em>True &#160;  / &#160;  False</em>: &#160; If <m>A^TA</m> is not invertible, then there is no least-squares solution to <m>A\vec{x} = \vec{b}</m>.
             </p>
         </statement>
-        <answer>
+        <hint>
             <p>
                 False
             </p>
-        </answer>
+        </hint>
         <solution>
             <p>
                 Solution text
@@ -92,11 +95,11 @@
                 <em>True &#160;  / &#160;  False</em>: &#160; If <m>\{ \vec{u_1}, \vec{u_2} \}</m> is a basis of the subspace <m>W</m> of <m>\mathbb{R}^n</m>, and <m>\vec{y_1}, \vec{y_2} \in W^{\perp}</m>, then <m>\vec{u_1} + \vec{y_1} \neq \vec{u_2} + \vec{y_2}</m>.
             </p>
         </statement>
-        <answer>
+        <hint>
             <p>
                 True
             </p>
-        </answer>
+        </hint>
         <solution>
             <p>
                 Solution text
@@ -110,11 +113,11 @@
                 <em>True &#160;  / &#160;  False</em>: &#160; If <m>P</m> is the <m>n \times n</m> matrix of the orthogonal projection onto a subspace of <m>\mathbb{R}^n</m>, then <m>P^2 = P</m>.
             </p>
         </statement>
-        <answer>
+        <hint>
             <p>
                 True
             </p>
-        </answer>
+        </hint>
         <solution>
             <p>
                 Solution text
@@ -128,11 +131,11 @@
                 <em>True &#160;  / &#160;  False</em>: &#160; If <m>\vec{x} = \hat{x}</m> is the vecotr in <m>\mathbb{R}^n</m> which minimizes <m>|| A \vec{x} - \vec{b}|| </m>, then <m>\hat{x}</m> is a least-squares solution of <m>A \vec{x} = \vec{b}</m>.
             </p>
         </statement>
-        <answer>
+        <hint>
             <p>
                 True
             </p>
-        </answer>
+        </hint>
         <solution>
             <p>
                 Solution text
@@ -146,11 +149,11 @@
                 <em>True &#160;  / &#160;  False</em>: &#160; If <m>W</m> is a 1-dimensional subspace of <m>\mathbb{R}^2</m> and <m>\text{proj}_W\vec{u} = \text{proj}_W\vec{v}</m>, then <m>\vec{u} = \vec{v}</m>.
             </p>
         </statement>
-        <answer>
+        <hint>
             <p>
                 False
             </p>
-        </answer>
+        </hint>
         <solution>
             <p>
                 Solution text
@@ -176,11 +179,11 @@
                 <em>Possible &#160;  / &#160;  Impossible</em>: &#160; A <m>3 \times 3</m> orthogonal matrix <m>U</m> so that <m>\text{det}(U) = 2</m>.
             </p>
         </statement>
-        <answer>
+        <hint>
             <p>
                 impossible.
             </p>
-        </answer>
+        </hint>
         <solution>
             <p>
                 Solution Text
@@ -194,11 +197,11 @@
                 <em>Possible &#160;  / &#160;  Impossible</em>: &#160; A square matrix <m>A</m> that is invertible but not diagonalizable.
             </p>
         </statement>
-        <answer>
+        <hint>
             <p>
                 possible.
             </p>
-        </answer>
+        </hint>
         <solution>
             <p>
                 Solution Text
@@ -212,11 +215,11 @@
                 <em>Possible &#160;  / &#160;  Impossible</em>: &#160; A subspace <m>W</m> and a vector <m>\vec{y}</m> so that if <m>\hat{y} = \text{proj}_W(\vec{y})</m>, then <m>||\vec{y}|| = 5, ||\hat{y}|| = 4</m>, and <m>||\vec{y} - \hat{y}|| = 3</m>.
             </p>
         </statement>
-        <answer>
+        <hint>
             <p>
                 possible.
             </p>
-        </answer>
+        </hint>
         <solution>
             <p>
                 Solution Text
@@ -230,11 +233,11 @@
                 <em>Possible &#160;  / &#160;  Impossible</em>: &#160; A <m>5 \times 5</m> matrix with real entries that haas no real eigenvalues.
             </p>
         </statement>
-        <answer>
+        <hint>
             <p>
                 impossible.
             </p>
-        </answer>
+        </hint>
         <solution>
             <p>
                 Solution Text
