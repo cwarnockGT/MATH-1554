@@ -1,658 +1,675 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<worksheet xml:id="exam1-sp25" xmlns:xi="http://www.w3.org/2001/XInclude">
-    <title>Exam 1 (Spring 2025)</title>
-    <xi:include href="../exam-instructions.ptx" />
+<!--Generated entirely by Gemini Pro-->
 
-    <exercise>
-        <task>
+<handout xmlns:xi="http://www.w3.org/2001/XInclude">
+<title>Exam 1, Spring 2025</title>
+
+<!-- Include the Exam Instructions file as the first page -->
+<xi:include href="../exam-instructions.ptx" />
+
+    <page>
+    <title>True / False</title>
+        <problem>
+            <task>
+                <introduction>
+                    <p>
+                        Suppose <m>A</m> is an <m>m \times n</m> matrix and <m>\vec b \in \mathbb{R}^m</m> unless otherwise stated. Select <em>true</em> if the statement is true for all choices of <m>A</m> and <m>\vec b</m>. Otherwise, select <em>false</em>.
+                    </p>
+                </introduction>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>True &#160; / &#160; False</em>: &#160; If the system <m>A\vec x = \vec b</m> is inconsistent, then there is not a pivot in the last row of the REF of the coefficient matrix <m>A</m>.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Think about what having a pivot in the last row of an echelon form of <m>A</m> implies about every row of <m>A</m>.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>True</em>. If there were a pivot in the last row of the REF of <m>A</m>, then there would be a pivot in every row of <m>A</m>, which would mean <m>A\vec x = \vec b</m> is always consistent. Therefore, if <m>A\vec x = \vec b</m> is inconsistent, there cannot be a pivot in the last row of the REF of <m>A</m>.
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>True &#160; / &#160; False</em>: &#160; If <m>T</m> is a linear transformation and <m>T(\vec v) = \begin{pmatrix} 2 \\ -1 \end{pmatrix}</m>, then <m>T(2\vec v) = \begin{pmatrix} 4 \\ -2 \end{pmatrix}</m>.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Use the scalar multiplication property of a linear transformation.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>True</em>. Since <m>T</m> is a linear transformation, <m>T(c\vec v) = cT(\vec v)</m> for any scalar <m>c</m>. Thus,
+                            <me>
+                                T(2\vec v) = 2T(\vec v) = 2\begin{pmatrix} 2 \\ -1 \end{pmatrix} = \begin{pmatrix} 4 \\ -2 \end{pmatrix}.
+                            </me>
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>True &#160; / &#160; False</em>: &#160; If <m>BA = CA</m> and <m>B = \begin{pmatrix} 0 \amp 1 \\ 1 \amp 0 \end{pmatrix}</m>, then <m>B = C</m>.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Play around with some <m>2 \times 2</m> matrices for <m>A</m> and <m>C</m>. Remember that matrix cancellation does not hold in general.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>False</em>. Consider <m>A = \begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix}</m> and <m>C = \begin{pmatrix} 1 \amp 0 \\ 0 \amp 1 \end{pmatrix}</m>. Then
+                            <me>
+                                BA = \begin{pmatrix} 0 \amp 1 \\ 1 \amp 0 \end{pmatrix}\begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix} = \begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix} = \begin{pmatrix} 1 \amp 0 \\ 0 \amp 1 \end{pmatrix}\begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix} = CA,
+                            </me>
+                            but <m>B \neq C</m>.
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>True &#160; / &#160; False</em>: &#160; If <m>\vec w</m> belongs to <m>\Span\{\vec v_1, \vec v_2, \vec v_3\}</m> and <m>A = [\vec v_1 \; \vec v_2 \; \vec v_3]</m> is the matrix whose columns are <m>\vec v_1, \vec v_2, \vec v_3</m>, then the system <m>A\vec x = \vec w</m> has at least one solution.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Rewrite the definition of <m>\vec w \in \Span\{\vec v_1, \vec v_2, \vec v_3\}</m> as a matrix equation.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>True</em>. Since <m>\vec w \in \Span\{\vec v_1, \vec v_2, \vec v_3\}</m>, there exist scalars <m>x_1, x_2, x_3</m> such that <m>x_1 \vec v_1 + x_2 \vec v_2 + x_3 \vec v_3 = \vec w</m>. Equivalently, <m>\vec x = \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}</m> is a solution to <m>A\vec x = \vec w</m>, so the system has at least one solution.
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>True &#160; / &#160; False</em>: &#160; If <m>\{\vec v_1, \vec v_2, \vec v_3\}</m> is linearly independent, then <m>\{\vec v_1, 2\vec v_2, 3\vec v_3\}</m> is linearly independent.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Set up the equation <m>c_1 \vec v_1 + c_2(2\vec v_2) + c_3(3\vec v_3) = \vec 0</m> and use the linear independence of <m>\{\vec v_1, \vec v_2, \vec v_3\}</m>.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>True</em>. Suppose <m>c_1 \vec v_1 + c_2(2\vec v_2) + c_3(3\vec v_3) = \vec 0</m>. Rewriting this as <m>c_1 \vec v_1 + (2c_2)\vec v_2 + (3c_3)\vec v_3 = \vec 0</m>, the linear independence of <m>\{\vec v_1, \vec v_2, \vec v_3\}</m> implies <m>c_1 = 0</m>, <m>2c_2 = 0</m>, and <m>3c_3 = 0</m>. Hence <m>c_1 = c_2 = c_3 = 0</m>, so <m>\{\vec v_1, 2\vec v_2, 3\vec v_3\}</m> is linearly independent.
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>True &#160; / &#160; False</em>: &#160; If <m>\vec u</m> and <m>\vec v</m> are both solutions to an inhomogeneous system <m>A\vec x = \vec b</m>, then the vector <m>\vec u + \vec v</m> is also a solution to <m>A\vec x = \vec b</m>.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Compute <m>A(\vec u + \vec v)</m>, keeping in mind that an inhomogeneous system has <m>\vec b \neq \vec 0</m>.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>False</em>. If <m>\vec u</m> and <m>\vec v</m> are solutions to the inhomogeneous system <m>A\vec x = \vec b</m>, then <m>A\vec u = \vec b</m> and <m>A\vec v = \vec b</m>. Thus,
+                            <me>
+                                A(\vec u + \vec v) = A\vec u + A\vec v = \vec b + \vec b = 2\vec b \neq \vec b
+                            </me>
+                            since <m>\vec b \neq \vec 0</m>. Therefore, <m>\vec u + \vec v</m> is not a solution to <m>A\vec x = \vec b</m>.
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>True &#160; / &#160; False</em>: &#160; If <m>T : \mathbb{R}^n \to \mathbb{R}^n</m> is a linear transformation such that <m>T(\vec u) = T(\vec v)</m> for some <m>\vec u, \vec v \in \mathbb{R}^n</m> with <m>\vec u \neq \vec v</m>, then <m>T</m> is not one-to-one.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Recall the definition of a one-to-one linear transformation.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>True</em>. By definition, <m>T</m> is one-to-one if <m>T(\vec u) = T(\vec v)</m> implies <m>\vec u = \vec v</m>. Since there exist distinct vectors <m>\vec u \neq \vec v</m> such that <m>T(\vec u) = T(\vec v)</m>, <m>T</m> is not one-to-one.
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>True &#160; / &#160; False</em>: &#160; The standard matrix of a linear transformation <m>T \colon \mathbb{R}^m \to \mathbb{R}^n</m> is an <m>m \times n</m> matrix.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Check the matrix dimensions needed to multiply by an input vector in <m>\mathbb{R}^m</m> and produce an output vector in <m>\mathbb{R}^n</m>.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>False</em>. A linear transformation <m>T \colon \mathbb{R}^m \to \mathbb{R}^n</m> has an <m>n \times m</m> standard matrix, not an <m>m \times n</m> matrix (unless <m>m = n</m>).
+                        </p>
+                    </solution>
+                </task>
+            </task>
+
+            <task>
+                <introduction>
+                    <p>
+                        Indicate whether the following situations are possible or impossible.
+                    </p>
+                </introduction>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>Possible &#160; / &#160; Impossible</em>: &#160; Two <m>n \times n</m> matrices <m>A, B</m> such that <m>AB = BA</m>, but neither <m>A</m> nor <m>B</m> is <m>I_n</m> and also <m>A \neq B</m>.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Try experimenting with simple <m>2 \times 2</m> matrices.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>Possible</em>. Consider <m>A = \begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix}</m> and <m>B = \begin{pmatrix} 0 \amp 1 \\ 1 \amp 0 \end{pmatrix}</m>. Neither matrix is <m>I_2</m> and <m>A \neq B</m>, yet
+                            <me>
+                                AB = \begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix}\begin{pmatrix} 0 \amp 1 \\ 1 \amp 0 \end{pmatrix} = \begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix} = \begin{pmatrix} 0 \amp 1 \\ 1 \amp 0 \end{pmatrix}\begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix} = BA.
+                            </me>
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>Possible &#160; / &#160; Impossible</em>: &#160; Three nonzero vectors <m>\vec v_1, \vec v_2, \vec v_3</m> such that <m>\vec v_1 \in \Span\{\vec v_2, \vec v_3\}</m>, but <m>\vec v_3</m> does not belong to <m>\Span\{\vec v_1, \vec v_2\}</m>.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Consider letting <m>\vec v_1</m> be a scalar multiple of <m>\vec v_2</m> alone, while choosing <m>\vec v_3</m> outside <m>\Span\{\vec v_2\}</m>.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>Possible</em>. Let <m>\vec v_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}</m>, <m>\vec v_2 = \begin{pmatrix} 2 \\ 2 \end{pmatrix}</m>, and <m>\vec v_3 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}</m>. Then <m>\vec v_1 = \frac{1}{2}\vec v_2 + 0\vec v_3 \in \Span\{\vec v_2, \vec v_3\}</m>. However, row reducing <m>[\vec v_1 \; \vec v_2 \mid \vec v_3]</m> gives
+                            <me>
+                                \left[\begin{array}{cc|c} 1 \amp 2 \amp 0 \\ 1 \amp 2 \amp 1 \end{array}\right] \sim \left[\begin{array}{cc|c} 1 \amp 2 \amp 0 \\ 0 \amp 0 \amp 1 \end{array}\right],
+                            </me>
+                            which is inconsistent, so <m>\vec v_3 \notin \Span\{\vec v_1, \vec v_2\}</m>.
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>Possible &#160; / &#160; Impossible</em>: &#160; A one-to-one linear transformation <m>T(\vec x) = A\vec x</m> such that the homogeneous system <m>A\vec x = \vec 0</m> has nontrivial solutions.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Recall the relationship between <m>T</m> being one-to-one and the solutions to <m>T(\vec x) = \vec 0</m>.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>Impossible</em>. A linear transformation <m>T(\vec x) = A\vec x</m> is one-to-one if and only if <m>A\vec x = \vec 0</m> has only the trivial solution <m>\vec x = \vec 0</m>.
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>Possible &#160; / &#160; Impossible</em>: &#160; Five linearly independent vectors <m>\vec v_1, \vec v_2, \vec v_3, \vec v_4, \vec v_5</m> in <m>\mathbb{R}^4</m>.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Think about the maximum number of pivots in a <m>4 \times 5</m> matrix.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>Impossible</em>. Any set of more than <m>n</m> vectors in <m>\mathbb{R}^n</m> is linearly dependent. Equivalently, a <m>4 \times 5</m> matrix can have at most <m>4</m> pivots, so it cannot have a pivot in every column.
+                        </p>
+                    </solution>
+                </task>
+            </task>
+
+            <task>
+                <introduction>
+                    <p>
+                        In each of the following cases, indicate whether the system <m>A\vec x = \vec b</m> has a unique solution, infinitely many solutions, or no solution. <em>Choose only one.</em>
+                    </p>
+                </introduction>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>Unique &#160; / &#160; Infinitely many &#160; / &#160; None</em>: &#160; <m>A</m> is <m>3 \times 3</m> with a pivot in the <m>3</m>rd row, and <m>\vec b \in \mathbb{R}^3</m>.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            If a <m>3 \times 3</m> matrix has a pivot in its 3rd row, how many total pivots must it have?
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>Unique</em>. Since there is a pivot in the 3rd row of <m>A</m>, there is a pivot in every row of <m>A</m>. Because <m>A</m> is <m>3 \times 3</m>, there is also a pivot in every column of <m>A</m>. Hence <m>A\vec x = \vec b</m> is consistent with no free variables, so it has a unique solution.
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>Unique &#160; / &#160; Infinitely many &#160; / &#160; None</em>: &#160; <m>A = \begin{pmatrix} 1 \amp 0 \amp 1 \\ 0 \amp 1 \amp 2 \\ 0 \amp 0 \amp 0 \end{pmatrix}</m> and <m>\vec b = \begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix}</m>.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Look at the last row of the augmented matrix <m>[A \mid \vec b]</m>.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>None</em>. The last row of the augmented matrix <m>[A \mid \vec b]</m> is <m>[0 \; 0 \; 0 \mid 1]</m>, which represents the inconsistent equation <m>0 = 1</m>. Thus there is no solution.
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>Unique &#160; / &#160; Infinitely many &#160; / &#160; None</em>: &#160; <m>[A \mid \vec b]</m> is size <m>3 \times 4</m> and has exactly two pivots, both of which are in <m>A</m>.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Check whether the augmented column has a pivot and count the number of free variables in <m>A</m>.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>Infinitely many</em>. Since <m>[A \mid \vec b]</m> is <m>3 \times 4</m>, <m>A</m> is <m>3 \times 3</m>. Because both pivots are in <m>A</m>, the augmented column is not a pivot column (so the system is consistent), and there is <m>3 - 2 = 1</m> free variable. Thus the system has infinitely many solutions.
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>Unique &#160; / &#160; Infinitely many &#160; / &#160; None</em>: &#160; <m>A\vec x = \vec 0</m> has infinitely many solutions, and <m>\vec b</m> is not in the span of the columns of <m>A</m>.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            What does <m>\vec b</m> not being in the span of the columns of <m>A</m> tell you about the consistency of <m>A\vec x = \vec b</m>?
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>None</em>. The matrix equation <m>A\vec x = \vec b</m> has a solution if and only if <m>\vec b</m> is in the span of the columns of <m>A</m>. Since <m>\vec b</m> is not in the span of the columns of <m>A</m>, the system has no solution.
+                        </p>
+                    </solution>
+                </task>
+
+                <task workspace="0.5in">
+                    <statement>
+                        <p>
+                            <em>Unique &#160; / &#160; Infinitely many &#160; / &#160; None</em>: &#160; <m>A</m> is <m>2 \times 3</m> and has two pivots, and <m>\vec b = \begin{pmatrix} 0 \\ 1 \end{pmatrix}</m>.
+                        </p>
+                    </statement>
+                    <hint>
+                        <p>
+                            Compare the number of pivots to the number of rows and columns of <m>A</m>.
+                        </p>
+                    </hint>
+                    <solution>
+                        <p>
+                            <em>Infinitely many</em>. Since <m>A</m> is <m>2 \times 3</m> and has <m>2</m> pivots, <m>A</m> has a pivot in every row, so <m>A\vec x = \vec b</m> is consistent. It also has <m>3 - 2 = 1</m> free variable, so there are infinitely many solutions.
+                        </p>
+                    </solution>
+                </task>
+            </task>
+
+            <task workspace="1in">
+                <statement>
+                    <p>
+                        Suppose that <m>\vec b \in \Span\{\vec v_1, \vec v_2\}</m>. Which of the following statements are always true no matter how <m>\vec b, \vec v_1, \vec v_2</m> are chosen? <em>Select all that apply.</em>
+                        <ul>
+                            <li><p><m>\vec b \in \Span\{\vec v_1, \vec v_1 + \vec v_2\}</m></p></li>
+                            <li><p><m>\vec b \in \Span\{2\vec v_1, 3\vec v_2\}</m></p></li>
+                            <li><p><m>\vec b \in \Span\{\vec v_1 + \vec v_2, -\vec v_1 - \vec v_2\}</m></p></li>
+                            <li><p><m>-\vec b \in \Span\{\vec v_1, \vec v_2\}</m></p></li>
+                        </ul>
+                    </p>
+                </statement>
+                <hint>
+                    <p>
+                        Write <m>\vec b = c_1 \vec v_1 + c_2 \vec v_2</m> for some scalars <m>c_1, c_2</m>, and test whether you can rewrite <m>\vec b</m> (or <m>-\vec b</m>) as a linear combination of each given pair of vectors.
+                    </p>
+                </hint>
+                <solution>
+                    <p>
+                        The first, second, and fourth statements are always true. Write <m>\vec b = c_1 \vec v_1 + c_2 \vec v_2</m> for some scalars <m>c_1, c_2</m>.
+                        <ul>
+                            <li><p><em>True</em>: <m>\vec b = (c_1 - c_2)\vec v_1 + c_2(\vec v_1 + \vec v_2)</m>, so <m>\vec b \in \Span\{\vec v_1, \vec v_1 + \vec v_2\}</m>.</p></li>
+                            <li><p><em>True</em>: <m>\vec b = \frac{c_1}{2}(2\vec v_1) + \frac{c_2}{3}(3\vec v_2)</m>, so <m>\vec b \in \Span\{2\vec v_1, 3\vec v_2\}</m>.</p></li>
+                            <li><p><em>False</em>: Since <m>-\vec v_1 - \vec v_2 = -(\vec v_1 + \vec v_2)</m>, we have <m>\Span\{\vec v_1 + \vec v_2, -\vec v_1 - \vec v_2\} = \Span\{\vec v_1 + \vec v_2\}</m>, which does not necessarily contain <m>\vec b</m> (for example, let <m>\vec v_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}</m>, <m>\vec v_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}</m>, and <m>\vec b = \vec v_1</m>).</p></li>
+                            <li><p><em>True</em>: <m>-\vec b = (-c_1)\vec v_1 + (-c_2)\vec v_2</m>, so <m>-\vec b \in \Span\{\vec v_1, \vec v_2\}</m>.</p></li>
+                        </ul>
+                    </p>
+                </solution>
+            </task>
+        </problem>
+    </page>
+
+    <page>
+        <problem workspace="2in">
+            <statement>
+                <p>
+                    Suppose that
+                    <me>
+                        \vec v_1 = \begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix}, \; \vec v_2 = \begin{pmatrix} 1 \\ 3 \\ 0 \end{pmatrix}, \; \vec v_3 = \begin{pmatrix} 1 \\ 8 \\ -1 \end{pmatrix}, \; \vec b = \begin{pmatrix} -5 \\ 5 \\ -4 \end{pmatrix}.
+                    </me>
+                    Write <m>\vec b</m> as a linear combination of <m>\vec v_1, \vec v_2, \vec v_3</m>. <em>Hint: check your answer.</em>
+                    <me>
+                        \boxed{\phantom{-4}}\,\vec v_1 + \boxed{\phantom{-4}}\,\vec v_2 + \boxed{\phantom{-4}}\,\vec v_3 = \vec b
+                    </me>
+                </p>
+            </statement>
+            <hint>
+                <p>
+                    Form the augmented matrix <m>[\vec v_1 \; \vec v_2 \; \vec v_3 \mid \vec b]</m> and row reduce to find scalars <m>x_1, x_2, x_3</m> satisfying <m>x_1 \vec v_1 + x_2 \vec v_2 + x_3 \vec v_3 = \vec b</m>.
+                </p>
+            </hint>
+            <solution>
+                <p>
+                    Row reduce the augmented matrix <m>[\vec v_1 \; \vec v_2 \; \vec v_3 \mid \vec b]</m>:
+                    <md>
+                        <mrow>\left[\begin{array}{ccc|c} 1 \amp 1 \amp 1 \amp -5 \\ -2 \amp 3 \amp 8 \amp 5 \\ 1 \amp 0 \amp -1 \amp -4 \end{array}\right] \amp \sim \left[\begin{array}{ccc|c} 1 \amp 1 \amp 1 \amp -5 \\ 0 \amp 5 \amp 10 \amp -5 \\ 0 \amp -1 \amp -2 \amp 1 \end{array}\right]</mrow>
+                        <mrow>\amp \sim \left[\begin{array}{ccc|c} 1 \amp 1 \amp 1 \amp -5 \\ 0 \amp 1 \amp 2 \amp -1 \\ 0 \amp 0 \amp 0 \amp 0 \end{array}\right] \sim \left[\begin{array}{ccc|c} 1 \amp 0 \amp -1 \amp -4 \\ 0 \amp 1 \amp 2 \amp -1 \\ 0 \amp 0 \amp 0 \amp 0 \end{array}\right].</mrow>
+                    </md>
+                    This gives <m>x_1 = -4 + r</m>, <m>x_2 = -1 - 2r</m>, and <m>x_3 = r</m> (free), so
+                    <me>
+                        \vec x = \begin{pmatrix} -4 \\ -1 \\ 0 \end{pmatrix} + r \begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix}.
+                    </me>
+                    Any value of <m>r</m> works; for example, setting <m>r = 0</m> gives <m>\vec x = \begin{pmatrix} -4 \\ -1 \\ 0 \end{pmatrix}</m>, so
+                    <me>
+                        \boxed{-4}\,\vec v_1 + \boxed{-1}\,\vec v_2 + \boxed{0}\,\vec v_3 = \vec b.
+                    </me>
+                    We can verify:
+                    <me>
+                        -4\begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix} - \begin{pmatrix} 1 \\ 3 \\ 0 \end{pmatrix} + 0\begin{pmatrix} 1 \\ 8 \\ -1 \end{pmatrix} = \begin{pmatrix} -5 \\ 5 \\ -4 \end{pmatrix} = \vec b.
+                    </me>
+                </p>
+            </solution>
+        </problem>
+    </page>
+
+    <page>
+        <problem workspace="2in">
+            <statement>
+                <p>
+                    Write a nonzero matrix <m>A</m> of size <m>2 \times 3</m> which is in echelon form (REF) and such that the vectors <m>\vec v_1 = \begin{pmatrix} 0 \\ 1 \\ 2 \end{pmatrix}</m> and <m>\vec v_2 = \begin{pmatrix} 0 \\ 2 \\ 3 \end{pmatrix}</m> are solutions to the linear system <m>A\vec x = \vec 0</m>.
+                </p>
+            </statement>
+            <hint>
+                <p>
+                    Since <m>\vec v_1</m> and <m>\vec v_2</m> are linearly independent solutions to <m>A\vec x = \vec 0</m>, determine how many free variables and pivots <m>A</m> must have, then write a general <m>2 \times 3</m> matrix in REF and apply <m>A\vec v_1 = \vec 0</m> and <m>A\vec v_2 = \vec 0</m>.
+                </p>
+            </hint>
+            <solution>
+                <p>
+                    Since <m>\vec v_1</m> and <m>\vec v_2</m> are linearly independent solutions to <m>A\vec x = \vec 0</m>, there are <m>2</m> free variables in <m>A</m>. Because <m>A</m> is a nonzero <m>2 \times 3</m> matrix in echelon form (REF), it has <m>1</m> pivot, so it must have the form
+                    <me>
+                        A = \begin{pmatrix} a \amp b \amp c \\ 0 \amp 0 \amp 0 \end{pmatrix},
+                    </me>
+                    where not all entries <m>a, b, c</m> are zero. The conditions <m>A\vec v_1 = \vec 0</m> and <m>A\vec v_2 = \vec 0</m> give
+                    <md>
+                        <mrow>\begin{pmatrix} a \amp b \amp c \\ 0 \amp 0 \amp 0 \end{pmatrix}\begin{pmatrix} 0 \\ 1 \\ 2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \amp \implies b + 2c = 0,</mrow>
+                        <mrow>\begin{pmatrix} a \amp b \amp c \\ 0 \amp 0 \amp 0 \end{pmatrix}\begin{pmatrix} 0 \\ 2 \\ 3 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \amp \implies 2b + 3c = 0.</mrow>
+                    </md>
+                    Solving for <m>b</m> and <m>c</m>:
+                    <me>
+                        \left[\begin{array}{cc|c} 1 \amp 2 \amp 0 \\ 2 \amp 3 \amp 0 \end{array}\right] \sim \left[\begin{array}{cc|c} 1 \amp 2 \amp 0 \\ 0 \amp -1 \amp 0 \end{array}\right] \sim \left[\begin{array}{cc|c} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \end{array}\right],
+                    </me>
+                    so <m>b = c = 0</m>. Choosing any nonzero <m>a</m>, such as <m>a = 1</m>, gives
+                    <me>
+                        A = \begin{pmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \end{pmatrix}.
+                    </me>
+                </p>
+            </solution>
+        </problem>
+
+        <problem workspace="2in">
+            <statement>
+                <p>
+                    Fill in the missing entries so that the vector <m>\vec x = \begin{pmatrix} 4 \\ -2 \\ -3 \end{pmatrix}</m> is a solution to <m>A\vec x = \vec b</m>.
+                    <me>
+                        A = \begin{pmatrix} 3 \amp 1 \amp 2 \\ \boxed{\phantom{-4}} \amp 1 \amp 3 \\ 4 \amp 2 \amp \boxed{\phantom{-4}} \end{pmatrix}, \quad \vec b = \begin{pmatrix} \boxed{\phantom{-4}} \\ -7 \\ -3 \end{pmatrix}
+                    </me>
+                </p>
+            </statement>
+            <hint>
+                <p>
+                    Assign variable names to the three missing entries, compute the matrix-vector product <m>A\vec x</m>, and set each component equal to the corresponding entry of <m>\vec b</m>.
+                </p>
+            </hint>
+            <solution>
+                <p>
+                    Label the missing entries <m>a, b, c</m> so that
+                    <me>
+                        \begin{pmatrix} 3 \amp 1 \amp 2 \\ a \amp 1 \amp 3 \\ 4 \amp 2 \amp b \end{pmatrix}\begin{pmatrix} 4 \\ -2 \\ -3 \end{pmatrix} = \begin{pmatrix} c \\ -7 \\ -3 \end{pmatrix}.
+                    </me>
+                    Computing each row gives:
+                    <md>
+                        <mrow>12 - 2 - 6 = c \amp \implies c = 4,</mrow>
+                        <mrow>4a - 2 - 9 = -7 \amp \implies 4a = 4 \implies a = 1,</mrow>
+                        <mrow>16 - 4 - 3b = -3 \amp \implies 3b = 15 \implies b = 5.</mrow>
+                    </md>
+                    Thus,
+                    <me>
+                        A = \begin{pmatrix} 3 \amp 1 \amp 2 \\ \boxed{1} \amp 1 \amp 3 \\ 4 \amp 2 \amp \boxed{5} \end{pmatrix}, \quad \vec b = \begin{pmatrix} \boxed{4} \\ -7 \\ -3 \end{pmatrix}.
+                    </me>
+                </p>
+            </solution>
+        </problem>
+    </page>
+
+    <page>
+        <problem>
             <introduction>
                 <p>
-                    Suppose <m>A</m> is an <m>m \times n</m> matrix and <m>\vec b \in \mathbb{R}^m</m> unless otherwise stated. Select <em>true</em> if the statement is true for all choices of <m>A</m> and <m>\vec b</m>. Otherwise, select <em>false</em>.
+                    Let <m>T</m> be a linear transformation that maps <m>\vec v_1</m> to <m>T(\vec v_1)</m> and <m>\vec v_2</m> to <m>T(\vec v_2)</m>, where
+                    <me>
+                        \vec v_1 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}, \quad \vec v_2 = \begin{pmatrix} 3 \\ -2 \end{pmatrix}, \quad T(\vec v_1) = \begin{pmatrix} 4 \\ 1 \end{pmatrix}, \quad T(\vec v_2) = \begin{pmatrix} -2 \\ 3 \end{pmatrix}.
+                    </me>
                 </p>
             </introduction>
 
-            <task workspace="0.5in">
+            <task workspace="2in">
                 <statement>
                     <p>
-                        <em>True &#160; / &#160; False</em>: &#160; If the system <m>A\vec x = \vec b</m> is inconsistent, then there is not a pivot in the last row of the REF of the coefficient matrix <m>A</m>.
+                        Write <m>\vec e_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}</m> as a linear combination of <m>\vec v_1</m> and <m>\vec v_2</m>.
                     </p>
                 </statement>
                 <hint>
                     <p>
-                        Think about what having a pivot in the last row of an echelon form of <m>A</m> implies about every row of <m>A</m>.
+                        Solve the system <m>c_1 \vec v_1 + c_2 \vec v_2 = \vec e_1</m> by row reducing the augmented matrix <m>[\vec v_1 \; \vec v_2 \mid \vec e_1]</m>.
                     </p>
                 </hint>
                 <solution>
                     <p>
-                        <em>True</em>. If there were a pivot in the last row of the REF of <m>A</m>, then there would be a pivot in every row of <m>A</m>, which would mean <m>A\vec x = \vec b</m> is always consistent. Therefore, if <m>A\vec x = \vec b</m> is inconsistent, there cannot be a pivot in the last row of the REF of <m>A</m>.
-                    </p>
-                </solution>
-            </task>
-
-            <task workspace="0.5in">
-                <statement>
-                    <p>
-                        <em>True &#160; / &#160; False</em>: &#160; If <m>T</m> is a linear transformation and <m>T(\vec v) = \begin{pmatrix} 2 \\ -1 \end{pmatrix}</m>, then <m>T(2\vec v) = \begin{pmatrix} 4 \\ -2 \end{pmatrix}</m>.
-                    </p>
-                </statement>
-                <hint>
-                    <p>
-                        Use the scalar multiplication property of a linear transformation.
-                    </p>
-                </hint>
-                <solution>
-                    <p>
-                        <em>True</em>. Since <m>T</m> is a linear transformation, <m>T(c\vec v) = cT(\vec v)</m> for any scalar <m>c</m>. Thus,
+                        We solve <m>\vec e_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix} = c_1 \begin{pmatrix} 1 \\ -1 \end{pmatrix} + c_2 \begin{pmatrix} 3 \\ -2 \end{pmatrix}</m> by row reducing the augmented matrix:
                         <me>
-                            T(2\vec v) = 2T(\vec v) = 2\begin{pmatrix} 2 \\ -1 \end{pmatrix} = \begin{pmatrix} 4 \\ -2 \end{pmatrix}.
+                            \left[\begin{array}{cc|c} 1 \amp 3 \amp 1 \\ -1 \amp -2 \amp 0 \end{array}\right] \sim \left[\begin{array}{cc|c} 1 \amp 3 \amp 1 \\ 0 \amp 1 \amp 1 \end{array}\right] \sim \left[\begin{array}{cc|c} 1 \amp 0 \amp -2 \\ 0 \amp 1 \amp 1 \end{array}\right].
+                        </me>
+                        Thus <m>c_1 = -2</m> and <m>c_2 = 1</m>, so
+                        <me>
+                            \vec e_1 = -2\vec v_1 + \vec v_2 = -2\begin{pmatrix} 1 \\ -1 \end{pmatrix} + \begin{pmatrix} 3 \\ -2 \end{pmatrix}.
                         </me>
                     </p>
                 </solution>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="2in">
                 <statement>
                     <p>
-                        <em>True &#160; / &#160; False</em>: &#160; If <m>BA = CA</m> and <m>B = \begin{pmatrix} 0 \amp 1 \\ 1 \amp 0 \end{pmatrix}</m>, then <m>B = C</m>.
+                        What is the first column of the standard matrix of <m>T</m>?
                     </p>
                 </statement>
                 <hint>
                     <p>
-                        Play around with some <m>2 \times 2</m> matrices for <m>A</m> and <m>C</m>. Remember that matrix cancellation does not hold in general.
+                        Recall that the first column of the standard matrix of <m>T</m> is <m>T(\vec e_1)</m>, and use linearity with your answer from part (a).
                     </p>
                 </hint>
                 <solution>
                     <p>
-                        <em>False</em>. Consider <m>A = \begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix}</m> and <m>C = \begin{pmatrix} 1 \amp 0 \\ 0 \amp 1 \end{pmatrix}</m>. Then
+                        The first column of the standard matrix of <m>T</m> is <m>T(\vec e_1)</m>. Using part (a) and the linearity of <m>T</m>:
                         <me>
-                            BA = \begin{pmatrix} 0 \amp 1 \\ 1 \amp 0 \end{pmatrix}\begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix} = \begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix} = \begin{pmatrix} 1 \amp 0 \\ 0 \amp 1 \end{pmatrix}\begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix} = CA,
+                            T(\vec e_1) = T(-2\vec v_1 + \vec v_2) = -2T(\vec v_1) + T(\vec v_2) = -2\begin{pmatrix} 4 \\ 1 \end{pmatrix} + \begin{pmatrix} -2 \\ 3 \end{pmatrix} = \begin{pmatrix} -10 \\ 1 \end{pmatrix}.
                         </me>
-                        but <m>B \neq C</m>.
                     </p>
                 </solution>
             </task>
+        </problem>
+    </page>
 
-            <task workspace="0.5in">
-                <statement>
-                    <p>
-                        <em>True &#160; / &#160; False</em>: &#160; If <m>\vec w</m> belongs to <m>\Span\{\vec v_1, \vec v_2, \vec v_3\}</m> and <m>A = [\vec v_1 \; \vec v_2 \; \vec v_3]</m> is the matrix whose columns are <m>\vec v_1, \vec v_2, \vec v_3</m>, then the system <m>A\vec x = \vec w</m> has at least one solution.
-                    </p>
-                </statement>
-                <hint>
-                    <p>
-                        Rewrite the definition of <m>\vec w \in \Span\{\vec v_1, \vec v_2, \vec v_3\}</m> as a matrix equation.
-                    </p>
-                </hint>
-                <solution>
-                    <p>
-                        <em>True</em>. Since <m>\vec w \in \Span\{\vec v_1, \vec v_2, \vec v_3\}</m>, there exist scalars <m>x_1, x_2, x_3</m> such that <m>x_1 \vec v_1 + x_2 \vec v_2 + x_3 \vec v_3 = \vec w</m>. Equivalently, <m>\vec x = \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}</m> is a solution to <m>A\vec x = \vec w</m>, so the system has at least one solution.
-                    </p>
-                </solution>
-            </task>
-
-            <task workspace="0.5in">
-                <statement>
-                    <p>
-                        <em>True &#160; / &#160; False</em>: &#160; If <m>\{\vec v_1, \vec v_2, \vec v_3\}</m> is linearly independent, then <m>\{\vec v_1, 2\vec v_2, 3\vec v_3\}</m> is linearly independent.
-                    </p>
-                </statement>
-                <hint>
-                    <p>
-                        Set up the equation <m>c_1 \vec v_1 + c_2(2\vec v_2) + c_3(3\vec v_3) = \vec 0</m> and use the linear independence of <m>\{\vec v_1, \vec v_2, \vec v_3\}</m>.
-                    </p>
-                </hint>
-                <solution>
-                    <p>
-                        <em>True</em>. Suppose <m>c_1 \vec v_1 + c_2(2\vec v_2) + c_3(3\vec v_3) = \vec 0</m>. Rewriting this as <m>c_1 \vec v_1 + (2c_2)\vec v_2 + (3c_3)\vec v_3 = \vec 0</m>, the linear independence of <m>\{\vec v_1, \vec v_2, \vec v_3\}</m> implies <m>c_1 = 0</m>, <m>2c_2 = 0</m>, and <m>3c_3 = 0</m>. Hence <m>c_1 = c_2 = c_3 = 0</m>, so <m>\{\vec v_1, 2\vec v_2, 3\vec v_3\}</m> is linearly independent.
-                    </p>
-                </solution>
-            </task>
-
-            <task workspace="0.5in">
-                <statement>
-                    <p>
-                        <em>True &#160; / &#160; False</em>: &#160; If <m>\vec u</m> and <m>\vec v</m> are both solutions to an inhomogeneous system <m>A\vec x = \vec b</m>, then the vector <m>\vec u + \vec v</m> is also a solution to <m>A\vec x = \vec b</m>.
-                    </p>
-                </statement>
-                <hint>
-                    <p>
-                        Compute <m>A(\vec u + \vec v)</m>, keeping in mind that an inhomogeneous system has <m>\vec b \neq \vec 0</m>.
-                    </p>
-                </hint>
-                <solution>
-                    <p>
-                        <em>False</em>. If <m>\vec u</m> and <m>\vec v</m> are solutions to the inhomogeneous system <m>A\vec x = \vec b</m>, then <m>A\vec u = \vec b</m> and <m>A\vec v = \vec b</m>. Thus,
-                        <me>
-                            A(\vec u + \vec v) = A\vec u + A\vec v = \vec b + \vec b = 2\vec b \neq \vec b
-                        </me>
-                        since <m>\vec b \neq \vec 0</m>. Therefore, <m>\vec u + \vec v</m> is not a solution to <m>A\vec x = \vec b</m>.
-                    </p>
-                </solution>
-            </task>
-
-            <task workspace="0.5in">
-                <statement>
-                    <p>
-                        <em>True &#160; / &#160; False</em>: &#160; If <m>T : \mathbb{R}^n \to \mathbb{R}^n</m> is a linear transformation such that <m>T(\vec u) = T(\vec v)</m> for some <m>\vec u, \vec v \in \mathbb{R}^n</m> with <m>\vec u \neq \vec v</m>, then <m>T</m> is not one-to-one.
-                    </p>
-                </statement>
-                <hint>
-                    <p>
-                        Recall the definition of a one-to-one linear transformation.
-                    </p>
-                </hint>
-                <solution>
-                    <p>
-                        <em>True</em>. By definition, <m>T</m> is one-to-one if <m>T(\vec u) = T(\vec v)</m> implies <m>\vec u = \vec v</m>. Since there exist distinct vectors <m>\vec u \neq \vec v</m> such that <m>T(\vec u) = T(\vec v)</m>, <m>T</m> is not one-to-one.
-                    </p>
-                </solution>
-            </task>
-
-            <task workspace="0.5in">
-                <statement>
-                    <p>
-                        <em>True &#160; / &#160; False</em>: &#160; The standard matrix of a linear transformation <m>T \colon \mathbb{R}^m \to \mathbb{R}^n</m> is an <m>m \times n</m> matrix.
-                    </p>
-                </statement>
-                <hint>
-                    <p>
-                        Check the matrix dimensions needed to multiply by an input vector in <m>\mathbb{R}^m</m> and produce an output vector in <m>\mathbb{R}^n</m>.
-                    </p>
-                </hint>
-                <solution>
-                    <p>
-                        <em>False</em>. A linear transformation <m>T \colon \mathbb{R}^m \to \mathbb{R}^n</m> has an <m>n \times m</m> standard matrix, not an <m>m \times n</m> matrix (unless <m>m = n</m>).
-                    </p>
-                </solution>
-            </task>
-        </task>
-
-        <task>
+    <page>
+        <problem>
             <introduction>
                 <p>
-                    Indicate whether the following situations are possible or impossible.
+                    Suppose that
+                    <me>
+                        \vec v_1 = \begin{pmatrix} 1 \\ 2 \\ 1 \\ 0 \end{pmatrix}, \; \vec v_2 = \begin{pmatrix} 1 \\ 0 \\ 1 \\ 0 \end{pmatrix}, \; \vec v_3 = \begin{pmatrix} 1 \\ 6 \\ 1 \\ 0 \end{pmatrix}, \; \vec v_4 = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix}.
+                    </me>
                 </p>
             </introduction>
 
-            <task workspace="0.5in">
+            <task workspace="2.5in">
                 <statement>
                     <p>
-                        <em>Possible &#160; / &#160; Impossible</em>: &#160; Two <m>n \times n</m> matrices <m>A, B</m> such that <m>AB = BA</m>, but neither <m>A</m> nor <m>B</m> is <m>I_n</m> and also <m>A \neq B</m>.
+                        Express <m>\vec 0</m> as a linear combination of <m>\vec v_1, \vec v_2, \vec v_3,</m> and <m>\vec v_4</m> such that not all of the weights are zero. That is, find a dependence relation on <m>\vec v_1, \vec v_2, \vec v_3,</m> and <m>\vec v_4</m>.
+                        <me>
+                            \boxed{\phantom{-4}}\,\vec v_1 + \boxed{\phantom{-4}}\,\vec v_2 + \boxed{\phantom{-4}}\,\vec v_3 + \boxed{\phantom{-4}}\,\vec v_4 = \vec 0
+                        </me>
                     </p>
                 </statement>
                 <hint>
                     <p>
-                        Try experimenting with simple <m>2 \times 2</m> matrices.
+                        Row reduce the matrix <m>A = [\vec v_1 \; \vec v_2 \; \vec v_3 \; \vec v_4]</m> to find a nontrivial solution to <m>A\vec x = \vec 0</m>.
                     </p>
                 </hint>
                 <solution>
                     <p>
-                        <em>Possible</em>. Consider <m>A = \begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix}</m> and <m>B = \begin{pmatrix} 0 \amp 1 \\ 1 \amp 0 \end{pmatrix}</m>. Neither matrix is <m>I_2</m> and <m>A \neq B</m>, yet
+                        Row reduce <m>A = [\vec v_1 \; \vec v_2 \; \vec v_3 \; \vec v_4]</m> to solve <m>A\vec x = \vec 0</m>:
                         <me>
-                            AB = \begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix}\begin{pmatrix} 0 \amp 1 \\ 1 \amp 0 \end{pmatrix} = \begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix} = \begin{pmatrix} 0 \amp 1 \\ 1 \amp 0 \end{pmatrix}\begin{pmatrix} 2 \amp 2 \\ 2 \amp 2 \end{pmatrix} = BA.
+                            \begin{bmatrix} 1 \amp 1 \amp 1 \amp 0 \\ 2 \amp 0 \amp 6 \amp 0 \\ 1 \amp 1 \amp 1 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \end{bmatrix} \sim \begin{bmatrix} 1 \amp 1 \amp 1 \amp 0 \\ 0 \amp -2 \amp 4 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \end{bmatrix} \sim \begin{bmatrix} 1 \amp 0 \amp 3 \amp 0 \\ 0 \amp 1 \amp -2 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \\ 0 \amp 0 \amp 0 \amp 0 \end{bmatrix}.
+                        </me>
+                        From the RREF, we obtain <m>x_1 = -3r</m>, <m>x_2 = 2r</m>, <m>x_3 = r</m> (free), and <m>x_4 = 0</m>, so
+                        <me>
+                            \vec x = r\begin{pmatrix} -3 \\ 2 \\ 1 \\ 0 \end{pmatrix}.
+                        </me>
+                        Any nonzero value of <m>r</m> gives a valid dependence relation. Choosing <m>r = 1</m> yields
+                        <me>
+                            \boxed{-3}\,\vec v_1 + \boxed{2}\,\vec v_2 + \boxed{1}\,\vec v_3 + \boxed{0}\,\vec v_4 = \vec 0.
                         </me>
                     </p>
                 </solution>
             </task>
 
-            <task workspace="0.5in">
+            <task workspace="1.5in">
                 <statement>
                     <p>
-                        <em>Possible &#160; / &#160; Impossible</em>: &#160; Three nonzero vectors <m>\vec v_1, \vec v_2, \vec v_3</m> such that <m>\vec v_1 \in \Span\{\vec v_2, \vec v_3\}</m>, but <m>\vec v_3</m> does not belong to <m>\Span\{\vec v_1, \vec v_2\}</m>.
+                        Find a nonzero solution to <m>A\vec x = \vec 0</m> where <m>A = [\vec v_1 \; \vec v_2 \; \vec v_3 \; \vec v_4]</m>. <em>Hint: use your answer to part (a).</em>
                     </p>
                 </statement>
                 <hint>
                     <p>
-                        Consider letting <m>\vec v_1</m> be a scalar multiple of <m>\vec v_2</m> alone, while choosing <m>\vec v_3</m> outside <m>\Span\{\vec v_2\}</m>.
+                        The weights in your dependence relation from part (a) form the entries of a nonzero solution <m>\vec x</m> to <m>A\vec x = \vec 0</m>.
                     </p>
                 </hint>
                 <solution>
                     <p>
-                        <em>Possible</em>. Let <m>\vec v_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}</m>, <m>\vec v_2 = \begin{pmatrix} 2 \\ 2 \end{pmatrix}</m>, and <m>\vec v_3 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}</m>. Then <m>\vec v_1 = \frac{1}{2}\vec v_2 + 0\vec v_3 \in \Span\{\vec v_2, \vec v_3\}</m>. However, row reducing <m>[\vec v_1 \; \vec v_2 \mid \vec v_3]</m> gives
+                        Using the weights from part (a), a nonzero solution to <m>A\vec x = \vec 0</m> is
                         <me>
-                            \left[\begin{array}{cc|c} 1 \amp 2 \amp 0 \\ 1 \amp 2 \amp 1 \end{array}\right] \sim \left[\begin{array}{cc|c} 1 \amp 2 \amp 0 \\ 0 \amp 0 \amp 1 \end{array}\right],
+                            \vec x = \begin{pmatrix} -3 \\ 2 \\ 1 \\ 0 \end{pmatrix}.
                         </me>
-                        which is inconsistent, so <m>\vec v_3 \notin \Span\{\vec v_1, \vec v_2\}</m>.
+                        (Any nonzero scalar multiple of this vector is also a valid solution.) Checking:
+                        <me>
+                            -3\begin{pmatrix} 1 \\ 2 \\ 1 \\ 0 \end{pmatrix} + 2\begin{pmatrix} 1 \\ 0 \\ 1 \\ 0 \end{pmatrix} + 1\begin{pmatrix} 1 \\ 6 \\ 1 \\ 0 \end{pmatrix} + 0\begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 0 \end{pmatrix}.
+                        </me>
                     </p>
                 </solution>
             </task>
+        </problem>
+    </page>
 
-            <task workspace="0.5in">
-                <statement>
-                    <p>
-                        <em>Possible &#160; / &#160; Impossible</em>: &#160; A one-to-one linear transformation <m>T(\vec x) = A\vec x</m> such that the homogeneous system <m>A\vec x = \vec 0</m> has nontrivial solutions.
-                    </p>
-                </statement>
-                <hint>
-                    <p>
-                        Recall the relationship between <m>T</m> being one-to-one and the solutions to <m>T(\vec x) = \vec 0</m>.
-                    </p>
-                </hint>
-                <solution>
-                    <p>
-                        <em>Impossible</em>. A linear transformation <m>T(\vec x) = A\vec x</m> is one-to-one if and only if <m>A\vec x = \vec 0</m> has only the trivial solution <m>\vec x = \vec 0</m>.
-                    </p>
-                </solution>
-            </task>
-
-            <task workspace="0.5in">
-                <statement>
-                    <p>
-                        <em>Possible &#160; / &#160; Impossible</em>: &#160; Five linearly independent vectors <m>\vec v_1, \vec v_2, \vec v_3, \vec v_4, \vec v_5</m> in <m>\mathbb{R}^4</m>.
-                    </p>
-                </statement>
-                <hint>
-                    <p>
-                        Think about the maximum number of pivots in a <m>4 \times 5</m> matrix.
-                    </p>
-                </hint>
-                <solution>
-                    <p>
-                        <em>Impossible</em>. Any set of more than <m>n</m> vectors in <m>\mathbb{R}^n</m> is linearly dependent. Equivalently, a <m>4 \times 5</m> matrix can have at most <m>4</m> pivots, so it cannot have a pivot in every column.
-                    </p>
-                </solution>
-            </task>
-        </task>
-
-        <task>
-            <introduction>
-                <p>
-                    In each of the following cases, indicate whether the system <m>A\vec x = \vec b</m> has a unique solution, infinitely many solutions, or no solution. <em>Choose only one.</em>
-                </p>
-            </introduction>
-
-            <task workspace="0.5in">
-                <statement>
-                    <p>
-                        <em>Unique &#160; / &#160; Infinitely many &#160; / &#160; None</em>: &#160; <m>A</m> is <m>3 \times 3</m> with a pivot in the <m>3</m>rd row, and <m>\vec b \in \mathbb{R}^3</m>.
-                    </p>
-                </statement>
-                <hint>
-                    <p>
-                        If a <m>3 \times 3</m> matrix has a pivot in its 3rd row, how many total pivots must it have?
-                    </p>
-                </hint>
-                <solution>
-                    <p>
-                        <em>Unique</em>. Since there is a pivot in the 3rd row of <m>A</m>, there is a pivot in every row of <m>A</m>. Because <m>A</m> is <m>3 \times 3</m>, there is also a pivot in every column of <m>A</m>. Hence <m>A\vec x = \vec b</m> is consistent with no free variables, so it has a unique solution.
-                    </p>
-                </solution>
-            </task>
-
-            <task workspace="0.5in">
-                <statement>
-                    <p>
-                        <em>Unique &#160; / &#160; Infinitely many &#160; / &#160; None</em>: &#160; <m>A = \begin{pmatrix} 1 \amp 0 \amp 1 \\ 0 \amp 1 \amp 2 \\ 0 \amp 0 \amp 0 \end{pmatrix}</m> and <m>\vec b = \begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix}</m>.
-                    </p>
-                </statement>
-                <hint>
-                    <p>
-                        Look at the last row of the augmented matrix <m>[A \mid \vec b]</m>.
-                    </p>
-                </hint>
-                <solution>
-                    <p>
-                        <em>None</em>. The last row of the augmented matrix <m>[A \mid \vec b]</m> is <m>[0 \; 0 \; 0 \mid 1]</m>, which represents the inconsistent equation <m>0 = 1</m>. Thus there is no solution.
-                    </p>
-                </solution>
-            </task>
-
-            <task workspace="0.5in">
-                <statement>
-                    <p>
-                        <em>Unique &#160; / &#160; Infinitely many &#160; / &#160; None</em>: &#160; <m>[A \mid \vec b]</m> is size <m>3 \times 4</m> and has exactly two pivots, both of which are in <m>A</m>.
-                    </p>
-                </statement>
-                <hint>
-                    <p>
-                        Check whether the augmented column has a pivot and count the number of free variables in <m>A</m>.
-                    </p>
-                </hint>
-                <solution>
-                    <p>
-                        <em>Infinitely many</em>. Since <m>[A \mid \vec b]</m> is <m>3 \times 4</m>, <m>A</m> is <m>3 \times 3</m>. Because both pivots are in <m>A</m>, the augmented column is not a pivot column (so the system is consistent), and there is <m>3 - 2 = 1</m> free variable. Thus the system has infinitely many solutions.
-                    </p>
-                </solution>
-            </task>
-
-            <task workspace="0.5in">
-                <statement>
-                    <p>
-                        <em>Unique &#160; / &#160; Infinitely many &#160; / &#160; None</em>: &#160; <m>A\vec x = \vec 0</m> has infinitely many solutions, and <m>\vec b</m> is not in the span of the columns of <m>A</m>.
-                    </p>
-                </statement>
-                <hint>
-                    <p>
-                        What does <m>\vec b</m> not being in the span of the columns of <m>A</m> tell you about the consistency of <m>A\vec x = \vec b</m>?
-                    </p>
-                </hint>
-                <solution>
-                    <p>
-                        <em>None</em>. The matrix equation <m>A\vec x = \vec b</m> has a solution if and only if <m>\vec b</m> is in the span of the columns of <m>A</m>. Since <m>\vec b</m> is not in the span of the columns of <m>A</m>, the system has no solution.
-                    </p>
-                </solution>
-            </task>
-
-            <task workspace="0.5in">
-                <statement>
-                    <p>
-                        <em>Unique &#160; / &#160; Infinitely many &#160; / &#160; None</em>: &#160; <m>A</m> is <m>2 \times 3</m> and has two pivots, and <m>\vec b = \begin{pmatrix} 0 \\ 1 \end{pmatrix}</m>.
-                    </p>
-                </statement>
-                <hint>
-                    <p>
-                        Compare the number of pivots to the number of rows and columns of <m>A</m>.
-                    </p>
-                </hint>
-                <solution>
-                    <p>
-                        <em>Infinitely many</em>. Since <m>A</m> is <m>2 \times 3</m> and has <m>2</m> pivots, <m>A</m> has a pivot in every row, so <m>A\vec x = \vec b</m> is consistent. It also has <m>3 - 2 = 1</m> free variable, so there are infinitely many solutions.
-                    </p>
-                </solution>
-            </task>
-        </task>
-
-        <task workspace="1in">
+    <page>
+        <problem workspace="3in">
             <statement>
                 <p>
-                    Suppose that <m>\vec b \in \Span\{\vec v_1, \vec v_2\}</m>. Which of the following statements are always true no matter how <m>\vec b, \vec v_1, \vec v_2</m> are chosen? <em>Select all that apply.</em>
-                    <ul>
-                        <li><p><m>\vec b \in \Span\{\vec v_1, \vec v_1 + \vec v_2\}</m></p></li>
-                        <li><p><m>\vec b \in \Span\{2\vec v_1, 3\vec v_2\}</m></p></li>
-                        <li><p><m>\vec b \in \Span\{\vec v_1 + \vec v_2, -\vec v_1 - \vec v_2\}</m></p></li>
-                        <li><p><m>-\vec b \in \Span\{\vec v_1, \vec v_2\}</m></p></li>
-                    </ul>
-                </p>
-            </statement>
-            <hint>
-                <p>
-                    Write <m>\vec b = c_1 \vec v_1 + c_2 \vec v_2</m> for some scalars <m>c_1, c_2</m>, and test whether you can rewrite <m>\vec b</m> (or <m>-\vec b</m>) as a linear combination of each given pair of vectors.
-                </p>
-            </hint>
-            <solution>
-                <p>
-                    The first, second, and fourth statements are always true. Write <m>\vec b = c_1 \vec v_1 + c_2 \vec v_2</m> for some scalars <m>c_1, c_2</m>.
-                    <ul>
-                        <li><p><em>True</em>: <m>\vec b = (c_1 - c_2)\vec v_1 + c_2(\vec v_1 + \vec v_2)</m>, so <m>\vec b \in \Span\{\vec v_1, \vec v_1 + \vec v_2\}</m>.</p></li>
-                        <li><p><em>True</em>: <m>\vec b = \frac{c_1}{2}(2\vec v_1) + \frac{c_2}{3}(3\vec v_2)</m>, so <m>\vec b \in \Span\{2\vec v_1, 3\vec v_2\}</m>.</p></li>
-                        <li><p><em>False</em>: Since <m>-\vec v_1 - \vec v_2 = -(\vec v_1 + \vec v_2)</m>, we have <m>\Span\{\vec v_1 + \vec v_2, -\vec v_1 - \vec v_2\} = \Span\{\vec v_1 + \vec v_2\}</m>, which does not necessarily contain <m>\vec b</m> (for example, let <m>\vec v_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}</m>, <m>\vec v_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}</m>, and <m>\vec b = \vec v_1</m>).</p></li>
-                        <li><p><em>True</em>: <m>-\vec b = (-c_1)\vec v_1 + (-c_2)\vec v_2</m>, so <m>-\vec b \in \Span\{\vec v_1, \vec v_2\}</m>.</p></li>
-                    </ul>
-                </p>
-            </solution>
-        </task>
-    </exercise>
-
-    <exercise workspace="2in">
-        <statement>
-            <p>
-                Suppose that
-                <me>
-                    \vec v_1 = \begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix}, \; \vec v_2 = \begin{pmatrix} 1 \\ 3 \\ 0 \end{pmatrix}, \; \vec v_3 = \begin{pmatrix} 1 \\ 8 \\ -1 \end{pmatrix}, \; \vec b = \begin{pmatrix} -5 \\ 5 \\ -4 \end{pmatrix}.
-                </me>
-                Write <m>\vec b</m> as a linear combination of <m>\vec v_1, \vec v_2, \vec v_3</m>. <em>Hint: check your answer.</em>
-                <me>
-                    \boxed{\phantom{-4}}\,\vec v_1 + \boxed{\phantom{-4}}\,\vec v_2 + \boxed{\phantom{-4}}\,\vec v_3 = \vec b
-                </me>
-            </p>
-        </statement>
-        <hint>
-            <p>
-                Form the augmented matrix <m>[\vec v_1 \; \vec v_2 \; \vec v_3 \mid \vec b]</m> and row reduce to find scalars <m>x_1, x_2, x_3</m> satisfying <m>x_1 \vec v_1 + x_2 \vec v_2 + x_3 \vec v_3 = \vec b</m>.
-            </p>
-        </hint>
-        <solution>
-            <p>
-                Row reduce the augmented matrix <m>[\vec v_1 \; \vec v_2 \; \vec v_3 \mid \vec b]</m>:
-                <md>
-                    <mrow>\left[\begin{array}{ccc|c} 1 \amp 1 \amp 1 \amp -5 \\ -2 \amp 3 \amp 8 \amp 5 \\ 1 \amp 0 \amp -1 \amp -4 \end{array}\right] \amp \sim \left[\begin{array}{ccc|c} 1 \amp 1 \amp 1 \amp -5 \\ 0 \amp 5 \amp 10 \amp -5 \\ 0 \amp -1 \amp -2 \amp 1 \end{array}\right]</mrow>
-                    <mrow>\amp \sim \left[\begin{array}{ccc|c} 1 \amp 1 \amp 1 \amp -5 \\ 0 \amp 1 \amp 2 \amp -1 \\ 0 \amp 0 \amp 0 \amp 0 \end{array}\right] \sim \left[\begin{array}{ccc|c} 1 \amp 0 \amp -1 \amp -4 \\ 0 \amp 1 \amp 2 \amp -1 \\ 0 \amp 0 \amp 0 \amp 0 \end{array}\right].</mrow>
-                </md>
-                This gives <m>x_1 = -4 + r</m>, <m>x_2 = -1 - 2r</m>, and <m>x_3 = r</m> (free), so
-                <me>
-                    \vec x = \begin{pmatrix} -4 \\ -1 \\ 0 \end{pmatrix} + r \begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix}.
-                </me>
-                Any value of <m>r</m> works; for example, setting <m>r = 0</m> gives <m>\vec x = \begin{pmatrix} -4 \\ -1 \\ 0 \end{pmatrix}</m>, so
-                <me>
-                    \boxed{-4}\,\vec v_1 + \boxed{-1}\,\vec v_2 + \boxed{0}\,\vec v_3 = \vec b.
-                </me>
-                We can verify:
-                <me>
-                    -4\begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix} - \begin{pmatrix} 1 \\ 3 \\ 0 \end{pmatrix} + 0\begin{pmatrix} 1 \\ 8 \\ -1 \end{pmatrix} = \begin{pmatrix} -5 \\ 5 \\ -4 \end{pmatrix} = \vec b.
-                </me>
-            </p>
-        </solution>
-    </exercise>
-
-    <exercise workspace="2in">
-        <statement>
-            <p>
-                Write a nonzero matrix <m>A</m> of size <m>2 \times 3</m> which is in echelon form (REF) and such that the vectors <m>\vec v_1 = \begin{pmatrix} 0 \\ 1 \\ 2 \end{pmatrix}</m> and <m>\vec v_2 = \begin{pmatrix} 0 \\ 2 \\ 3 \end{pmatrix}</m> are solutions to the linear system <m>A\vec x = \vec 0</m>.
-            </p>
-        </statement>
-        <hint>
-            <p>
-                Since <m>\vec v_1</m> and <m>\vec v_2</m> are linearly independent solutions to <m>A\vec x = \vec 0</m>, determine how many free variables and pivots <m>A</m> must have, then write a general <m>2 \times 3</m> matrix in REF and apply <m>A\vec v_1 = \vec 0</m> and <m>A\vec v_2 = \vec 0</m>.
-            </p>
-        </hint>
-        <solution>
-            <p>
-                Since <m>\vec v_1</m> and <m>\vec v_2</m> are linearly independent solutions to <m>A\vec x = \vec 0</m>, there are <m>2</m> free variables in <m>A</m>. Because <m>A</m> is a nonzero <m>2 \times 3</m> matrix in echelon form (REF), it has <m>1</m> pivot, so it must have the form
-                <me>
-                    A = \begin{pmatrix} a \amp b \amp c \\ 0 \amp 0 \amp 0 \end{pmatrix},
-                </me>
-                where not all entries <m>a, b, c</m> are zero. The conditions <m>A\vec v_1 = \vec 0</m> and <m>A\vec v_2 = \vec 0</m> give
-                <md>
-                    <mrow>\begin{pmatrix} a \amp b \amp c \\ 0 \amp 0 \amp 0 \end{pmatrix}\begin{pmatrix} 0 \\ 1 \\ 2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \amp \implies b + 2c = 0,</mrow>
-                    <mrow>\begin{pmatrix} a \amp b \amp c \\ 0 \amp 0 \amp 0 \end{pmatrix}\begin{pmatrix} 0 \\ 2 \\ 3 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \amp \implies 2b + 3c = 0.</mrow>
-                </md>
-                Solving for <m>b</m> and <m>c</m>:
-                <me>
-                    \left[\begin{array}{cc|c} 1 \amp 2 \amp 0 \\ 2 \amp 3 \amp 0 \end{array}\right] \sim \left[\begin{array}{cc|c} 1 \amp 2 \amp 0 \\ 0 \amp -1 \amp 0 \end{array}\right] \sim \left[\begin{array}{cc|c} 1 \amp 0 \amp 0 \\ 0 \amp 1 \amp 0 \end{array}\right],
-                </me>
-                so <m>b = c = 0</m>. Choosing any nonzero <m>a</m>, such as <m>a = 1</m>, gives
-                <me>
-                    A = \begin{pmatrix} 1 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \end{pmatrix}.
-                </me>
-            </p>
-        </solution>
-    </exercise>
-
-    <exercise workspace="2in">
-        <statement>
-            <p>
-                Fill in the missing entries so that the vector <m>\vec x = \begin{pmatrix} 4 \\ -2 \\ -3 \end{pmatrix}</m> is a solution to <m>A\vec x = \vec b</m>.
-                <me>
-                    A = \begin{pmatrix} 3 \amp 1 \amp 2 \\ \boxed{\phantom{-4}} \amp 1 \amp 3 \\ 4 \amp 2 \amp \boxed{\phantom{-4}} \end{pmatrix}, \quad \vec b = \begin{pmatrix} \boxed{\phantom{-4}} \\ -7 \\ -3 \end{pmatrix}
-                </me>
-            </p>
-        </statement>
-        <hint>
-            <p>
-                Assign variable names to the three missing entries, compute the matrix-vector product <m>A\vec x</m>, and set each component equal to the corresponding entry of <m>\vec b</m>.
-            </p>
-        </hint>
-        <solution>
-            <p>
-                Label the missing entries <m>a, b, c</m> so that
-                <me>
-                    \begin{pmatrix} 3 \amp 1 \amp 2 \\ a \amp 1 \amp 3 \\ 4 \amp 2 \amp b \end{pmatrix}\begin{pmatrix} 4 \\ -2 \\ -3 \end{pmatrix} = \begin{pmatrix} c \\ -7 \\ -3 \end{pmatrix}.
-                </me>
-                Computing each row gives:
-                <md>
-                    <mrow>12 - 2 - 6 = c \amp \implies c = 4,</mrow>
-                    <mrow>4a - 2 - 9 = -7 \amp \implies 4a = 4 \implies a = 1,</mrow>
-                    <mrow>16 - 4 - 3b = -3 \amp \implies 3b = 15 \implies b = 5.</mrow>
-                </md>
-                Thus,
-                <me>
-                    A = \begin{pmatrix} 3 \amp 1 \amp 2 \\ \boxed{1} \amp 1 \amp 3 \\ 4 \amp 2 \amp \boxed{5} \end{pmatrix}, \quad \vec b = \begin{pmatrix} \boxed{4} \\ -7 \\ -3 \end{pmatrix}.
-                </me>
-            </p>
-        </solution>
-    </exercise>
-
-    <exercise>
-        <introduction>
-            <p>
-                Let <m>T</m> be a linear transformation that maps <m>\vec v_1</m> to <m>T(\vec v_1)</m> and <m>\vec v_2</m> to <m>T(\vec v_2)</m>, where
-                <me>
-                    \vec v_1 = \begin{pmatrix} 1 \\ -1 \end{pmatrix}, \quad \vec v_2 = \begin{pmatrix} 3 \\ -2 \end{pmatrix}, \quad T(\vec v_1) = \begin{pmatrix} 4 \\ 1 \end{pmatrix}, \quad T(\vec v_2) = \begin{pmatrix} -2 \\ 3 \end{pmatrix}.
-                </me>
-            </p>
-        </introduction>
-
-        <task workspace="2in">
-            <statement>
-                <p>
-                    Write <m>\vec e_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}</m> as a linear combination of <m>\vec v_1</m> and <m>\vec v_2</m>.
-                </p>
-            </statement>
-            <hint>
-                <p>
-                    Solve the system <m>c_1 \vec v_1 + c_2 \vec v_2 = \vec e_1</m> by row reducing the augmented matrix <m>[\vec v_1 \; \vec v_2 \mid \vec e_1]</m>.
-                </p>
-            </hint>
-            <solution>
-                <p>
-                    We solve <m>\vec e_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix} = c_1 \begin{pmatrix} 1 \\ -1 \end{pmatrix} + c_2 \begin{pmatrix} 3 \\ -2 \end{pmatrix}</m> by row reducing the augmented matrix:
+                    Write down the parametric vector form for the solutions to the equation <m>A\vec x = \vec b</m>, where
                     <me>
-                        \left[\begin{array}{cc|c} 1 \amp 3 \amp 1 \\ -1 \amp -2 \amp 0 \end{array}\right] \sim \left[\begin{array}{cc|c} 1 \amp 3 \amp 1 \\ 0 \amp 1 \amp 1 \end{array}\right] \sim \left[\begin{array}{cc|c} 1 \amp 0 \amp -2 \\ 0 \amp 1 \amp 1 \end{array}\right].
-                    </me>
-                    Thus <m>c_1 = -2</m> and <m>c_2 = 1</m>, so
-                    <me>
-                        \vec e_1 = -2\vec v_1 + \vec v_2 = -2\begin{pmatrix} 1 \\ -1 \end{pmatrix} + \begin{pmatrix} 3 \\ -2 \end{pmatrix}.
-                    </me>
-                </p>
-            </solution>
-        </task>
-
-        <task workspace="2in">
-            <statement>
-                <p>
-                    What is the first column of the standard matrix of <m>T</m>?
-                </p>
-            </statement>
-            <hint>
-                <p>
-                    Recall that the first column of the standard matrix of <m>T</m> is <m>T(\vec e_1)</m>, and use linearity with your answer from part (a).
-                </p>
-            </hint>
-            <solution>
-                <p>
-                    The first column of the standard matrix of <m>T</m> is <m>T(\vec e_1)</m>. Using part (a) and the linearity of <m>T</m>:
-                    <me>
-                        T(\vec e_1) = T(-2\vec v_1 + \vec v_2) = -2T(\vec v_1) + T(\vec v_2) = -2\begin{pmatrix} 4 \\ 1 \end{pmatrix} + \begin{pmatrix} -2 \\ 3 \end{pmatrix} = \begin{pmatrix} -10 \\ 1 \end{pmatrix}.
-                    </me>
-                </p>
-            </solution>
-        </task>
-    </exercise>
-
-    <exercise>
-        <introduction>
-            <p>
-                Suppose that
-                <me>
-                    \vec v_1 = \begin{pmatrix} 1 \\ 2 \\ 1 \\ 0 \end{pmatrix}, \; \vec v_2 = \begin{pmatrix} 1 \\ 0 \\ 1 \\ 0 \end{pmatrix}, \; \vec v_3 = \begin{pmatrix} 1 \\ 6 \\ 1 \\ 0 \end{pmatrix}, \; \vec v_4 = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix}.
-                </me>
-            </p>
-        </introduction>
-
-        <task workspace="2.5in">
-            <statement>
-                <p>
-                    Express <m>\vec 0</m> as a linear combination of <m>\vec v_1, \vec v_2, \vec v_3,</m> and <m>\vec v_4</m> such that not all of the weights are zero. That is, find a dependence relation on <m>\vec v_1, \vec v_2, \vec v_3,</m> and <m>\vec v_4</m>.
-                    <me>
-                        \boxed{\phantom{-4}}\,\vec v_1 + \boxed{\phantom{-4}}\,\vec v_2 + \boxed{\phantom{-4}}\,\vec v_3 + \boxed{\phantom{-4}}\,\vec v_4 = \vec 0
+                        A = \begin{bmatrix} 1 \amp 2 \amp 3 \amp 4 \\ 2 \amp 4 \amp 6 \amp 8 \\ 1 \amp 1 \amp 1 \amp 1 \\ 3 \amp 5 \amp 7 \amp 9 \end{bmatrix}, \quad \vec b = \begin{pmatrix} 3 \\ 6 \\ 2 \\ 8 \end{pmatrix}.
                     </me>
                 </p>
             </statement>
             <hint>
                 <p>
-                    Row reduce the matrix <m>A = [\vec v_1 \; \vec v_2 \; \vec v_3 \; \vec v_4]</m> to find a nontrivial solution to <m>A\vec x = \vec 0</m>.
+                    Form the augmented matrix <m>[A \mid \vec b]</m>, row reduce it to RREF, express the basic variables in terms of the free variables, and split <m>\vec x</m> into a particular solution plus multiples of vectors for each free variable.
                 </p>
             </hint>
             <solution>
                 <p>
-                    Row reduce <m>A = [\vec v_1 \; \vec v_2 \; \vec v_3 \; \vec v_4]</m> to solve <m>A\vec x = \vec 0</m>:
+                    Row reduce the augmented matrix <m>[A \mid \vec b]</m> to RREF:
+                    <md>
+                        <mrow>\left[\begin{array}{cccc|c} 1 \amp 2 \amp 3 \amp 4 \amp 3 \\ 2 \amp 4 \amp 6 \amp 8 \amp 6 \\ 1 \amp 1 \amp 1 \amp 1 \amp 2 \\ 3 \amp 5 \amp 7 \amp 9 \amp 8 \end{array}\right] \amp \sim \left[\begin{array}{cccc|c} 1 \amp 2 \amp 3 \amp 4 \amp 3 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp -1 \amp -2 \amp -3 \amp -1 \\ 0 \amp -1 \amp -2 \amp -3 \amp -1 \end{array}\right]</mrow>
+                        <mrow>\amp \sim \left[\begin{array}{cccc|c} 1 \amp 2 \amp 3 \amp 4 \amp 3 \\ 0 \amp 1 \amp 2 \amp 3 \amp 1 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \end{array}\right] \sim \left[\begin{array}{cccc|c} 1 \amp 0 \amp -1 \amp -2 \amp 1 \\ 0 \amp 1 \amp 2 \amp 3 \amp 1 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \end{array}\right].</mrow>
+                    </md>
+                    This gives the system
+                    <md>
+                        <mrow>x_1 \amp = 1 + r + 2s,</mrow>
+                        <mrow>x_2 \amp = 1 - 2r - 3s,</mrow>
+                        <mrow>x_3 \amp = r \quad \text{(free)},</mrow>
+                        <mrow>x_4 \amp = s \quad \text{(free)}.</mrow>
+                    </md>
+                    In parametric vector form,
                     <me>
-                        \begin{bmatrix} 1 \amp 1 \amp 1 \amp 0 \\ 2 \amp 0 \amp 6 \amp 0 \\ 1 \amp 1 \amp 1 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \end{bmatrix} \sim \begin{bmatrix} 1 \amp 1 \amp 1 \amp 0 \\ 0 \amp -2 \amp 4 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \end{bmatrix} \sim \begin{bmatrix} 1 \amp 0 \amp 3 \amp 0 \\ 0 \amp 1 \amp -2 \amp 0 \\ 0 \amp 0 \amp 0 \amp 1 \\ 0 \amp 0 \amp 0 \amp 0 \end{bmatrix}.
+                        \vec x = \begin{pmatrix} 1 + r + 2s \\ 1 - 2r - 3s \\ r \\ s \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \\ 0 \\ 0 \end{pmatrix} + r\begin{pmatrix} 1 \\ -2 \\ 1 \\ 0 \end{pmatrix} + s\begin{pmatrix} 2 \\ -3 \\ 0 \\ 1 \end{pmatrix}, \quad r, s \in \mathbb{R}.
                     </me>
-                    From the RREF, we obtain <m>x_1 = -3r</m>, <m>x_2 = 2r</m>, <m>x_3 = r</m> (free), and <m>x_4 = 0</m>, so
-                    <me>
-                        \vec x = r\begin{pmatrix} -3 \\ 2 \\ 1 \\ 0 \end{pmatrix}.
-                    </me>
-                    Any nonzero value of <m>r</m> gives a valid dependence relation. Choosing <m>r = 1</m> yields
-                    <me>
-                        \boxed{-3}\,\vec v_1 + \boxed{2}\,\vec v_2 + \boxed{1}\,\vec v_3 + \boxed{0}\,\vec v_4 = \vec 0.
-                    </me>
+                    Checking with <m>r = s = 0</m>: <m>A\begin{pmatrix} 1 \\ 1 \\ 0 \\ 0 \end{pmatrix} = \begin{pmatrix} 3 \\ 6 \\ 2 \\ 8 \end{pmatrix} = \vec b</m>.
                 </p>
             </solution>
-        </task>
+        </problem>
+    </page>
 
-        <task workspace="1.5in">
-            <statement>
-                <p>
-                    Find a nonzero solution to <m>A\vec x = \vec 0</m> where <m>A = [\vec v_1 \; \vec v_2 \; \vec v_3 \; \vec v_4]</m>. <em>Hint: use your answer to part (a).</em>
-                </p>
-            </statement>
-            <hint>
-                <p>
-                    The weights in your dependence relation from part (a) form the entries of a nonzero solution <m>\vec x</m> to <m>A\vec x = \vec 0</m>.
-                </p>
-            </hint>
-            <solution>
-                <p>
-                    Using the weights from part (a), a nonzero solution to <m>A\vec x = \vec 0</m> is
-                    <me>
-                        \vec x = \begin{pmatrix} -3 \\ 2 \\ 1 \\ 0 \end{pmatrix}.
-                    </me>
-                    (Any nonzero scalar multiple of this vector is also a valid solution.) Checking:
-                    <me>
-                        -3\begin{pmatrix} 1 \\ 2 \\ 1 \\ 0 \end{pmatrix} + 2\begin{pmatrix} 1 \\ 0 \\ 1 \\ 0 \end{pmatrix} + 1\begin{pmatrix} 1 \\ 6 \\ 1 \\ 0 \end{pmatrix} + 0\begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 0 \end{pmatrix}.
-                    </me>
-                </p>
-            </solution>
-        </task>
-    </exercise>
-
-    <exercise workspace="3in">
-        <statement>
-            <p>
-                Write down the parametric vector form for the solutions to the equation <m>A\vec x = \vec b</m>, where
-                <me>
-                    A = \begin{bmatrix} 1 \amp 2 \amp 3 \amp 4 \\ 2 \amp 4 \amp 6 \amp 8 \\ 1 \amp 1 \amp 1 \amp 1 \\ 3 \amp 5 \amp 7 \amp 9 \end{bmatrix}, \quad \vec b = \begin{pmatrix} 3 \\ 6 \\ 2 \\ 8 \end{pmatrix}.
-                </me>
-            </p>
-        </statement>
-        <hint>
-            <p>
-                Form the augmented matrix <m>[A \mid \vec b]</m>, row reduce it to RREF, express the basic variables in terms of the free variables, and split <m>\vec x</m> into a particular solution plus multiples of vectors for each free variable.
-            </p>
-        </hint>
-        <solution>
-            <p>
-                Row reduce the augmented matrix <m>[A \mid \vec b]</m> to RREF:
-                <md>
-                    <mrow>\left[\begin{array}{cccc|c} 1 \amp 2 \amp 3 \amp 4 \amp 3 \\ 2 \amp 4 \amp 6 \amp 8 \amp 6 \\ 1 \amp 1 \amp 1 \amp 1 \amp 2 \\ 3 \amp 5 \amp 7 \amp 9 \amp 8 \end{array}\right] \amp \sim \left[\begin{array}{cccc|c} 1 \amp 2 \amp 3 \amp 4 \amp 3 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp -1 \amp -2 \amp -3 \amp -1 \\ 0 \amp -1 \amp -2 \amp -3 \amp -1 \end{array}\right]</mrow>
-                    <mrow>\amp \sim \left[\begin{array}{cccc|c} 1 \amp 2 \amp 3 \amp 4 \amp 3 \\ 0 \amp 1 \amp 2 \amp 3 \amp 1 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \end{array}\right] \sim \left[\begin{array}{cccc|c} 1 \amp 0 \amp -1 \amp -2 \amp 1 \\ 0 \amp 1 \amp 2 \amp 3 \amp 1 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \\ 0 \amp 0 \amp 0 \amp 0 \amp 0 \end{array}\right].</mrow>
-                </md>
-                This gives the system
-                <md>
-                    <mrow>x_1 \amp = 1 + r + 2s,</mrow>
-                    <mrow>x_2 \amp = 1 - 2r - 3s,</mrow>
-                    <mrow>x_3 \amp = r \quad \text{(free)},</mrow>
-                    <mrow>x_4 \amp = s \quad \text{(free)}.</mrow>
-                </md>
-                In parametric vector form,
-                <me>
-                    \vec x = \begin{pmatrix} 1 + r + 2s \\ 1 - 2r - 3s \\ r \\ s \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \\ 0 \\ 0 \end{pmatrix} + r\begin{pmatrix} 1 \\ -2 \\ 1 \\ 0 \end{pmatrix} + s\begin{pmatrix} 2 \\ -3 \\ 0 \\ 1 \end{pmatrix}, \quad r, s \in \mathbb{R}.
-                </me>
-                Checking with <m>r = s = 0</m>: <m>A\begin{pmatrix} 1 \\ 1 \\ 0 \\ 0 \end{pmatrix} = \begin{pmatrix} 3 \\ 6 \\ 2 \\ 8 \end{pmatrix} = \vec b</m>.
-            </p>
-        </solution>
-    </exercise>
-
-</worksheet>
+</handout>
