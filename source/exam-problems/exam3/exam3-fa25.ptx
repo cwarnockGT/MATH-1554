@@ -53,12 +53,12 @@
     <task workspace="true">`
         <statement>
             <p>
-                <em>True &#160;  / &#160;  False</em>: &#160; If <m>W</m> is an <m>m</m>-dimensional subspace of <m>\mathbb{R}^n</m>, then <m>\text{dim}(W^{\perp}) = n-m</m>.
+                <em>True &#160;  / &#160;  False</em>: &#160; If <m>W</m> is an <m>m</m>-dimensional subspace of <m>\mathbb{R}^n</m>, then <m>\operatorname{dim}(W^{\perp}) = n-m</m>.
             </p>
         </statement>
         <hint>
             <p>
-                If <m>W</m> is a subspace of <m>\mathbb{R}^n</m>, then <m>\text{dim}(W) + \text{dim}(W^{\perp}) = n</m>.
+                If <m>W</m> is a subspace of <m>\mathbb{R}^n</m>, then <m>\operatorname{dim}(W) + \operatorname{dim}(W^{\perp}) = n</m>.
             </p>
         </hint>
         <solution>
@@ -79,12 +79,12 @@
         </statement>
         <hint>
             <p>
-                False
+                The least squares solution to <m>A\vec{x} = \vec{b}</m> is given by the normal equations <m>A^TA\hat{x} = A^T\vec{b}</m>, but more fundamentally, the least squares solution is the vector <m>\hat{x}</m> such that <m>A\hat{x}</m> is the orthogonal projection of <m>\vec{b}</m> onto <m>\operatorname{Col}(A)</m>.
             </p>
         </hint>
         <solution>
             <p>
-                Solution text
+                <emph> False</emph>. If <m>A^TA</m> is not invertible, then there are infinitely many least-squares solutions. There are always least-squares solutions to <m>A\vec{x} = \vec{b}</m> for any <m>\vec{b} \in \mathbb{R}^m</m>, because the orthogonal projection of <m>\vec{b}</m> onto <m>\operatorname{Col}(A)</m> always exists.
             </p>
         </solution>
     </task>
@@ -92,17 +92,17 @@
     <task workspace="true">
         <statement>
             <p>
-                <em>True &#160;  / &#160;  False</em>: &#160; If <m>\{ \vec{u_1}, \vec{u_2} \}</m> is a basis of the subspace <m>W</m> of <m>\mathbb{R}^n</m>, and <m>\vec{y_1}, \vec{y_2} \in W^{\perp}</m>, then <m>\vec{u_1} + \vec{y_1} \neq \vec{u_2} + \vec{y_2}</m>.
+                <em>True &#160;  / &#160;  False</em>: &#160; If <m>\{ \vec{u}_1, \vec{u}_2 \}</m> is a basis of the subspace <m>W</m> of <m>\mathbb{R}^n</m>, and <m>\vec{y}_1, \vec{y}_2 \in W^{\perp}</m>, then <m>\vec{u}_1 + \vec{y}_1 \neq \vec{u}_2 + \vec{y}_2</m>.
             </p>
         </statement>
         <hint>
             <p>
-                True
+                Consider the vector <m>\vec{u}_1 + \vec{y}_1 - \vec{u}_2 - \vec{y}_2</m>. If this vector is equal to the zero vector, then what can you conclude about <m>\vec{u}_1 - \vec{u}_2</m> and <m>\vec{y}_1 - \vec{y}_2</m>? Alternatively, think about the uniqueness of the orthogonal decomposition of a vector in <m>\mathbb{R}^n</m> into a vector in <m>W</m> and a vector in <m>W^{\perp}</m>.
             </p>
         </hint>
         <solution>
             <p>
-                Solution text
+                <emph> True </emph>. If <m>\vec{u}_1 + \vec{y}_1 = \vec{u}_2 + \vec{y}_2</m>, then <m>\vec{u}_1 - \vec{u}_2 = \vec{y}_2 - \vec{y}_1</m>. The left-hand side is in <m>W</m> and the right-hand side is in <m>W^{\perp}</m>. The only vector that is in both <m>W</m> and <m>W^{\perp}</m> is the zero vector, so we must have <m>\vec{u}_1 - \vec{u}_2 = 0</m> and <m>\vec{y}_2 - \vec{y}_1 = 0</m>, which implies that <m>\vec{u}_1 = \vec{u}_2</m>. But this contradicts that <m>\{ \vec{u}_1, \vec{u}_2 \}</m> is a basis of <m>W</m>.
             </p>
         </solution>
     </task>
@@ -115,12 +115,12 @@
         </statement>
         <hint>
             <p>
-                True
+                Think about a picture.
             </p>
         </hint>
         <solution>
             <p>
-                Solution text
+                <emph> True </emph>. If <m>P</m> is the matrix of the orthogonal projection onto a subspace <m>W</m> of <m>\mathbb{R}^n</m>, then for any vector <m>\vec{x} \in \mathbb{R}^n</m>, we have <m>P\vec{x} = \operatorname{proj}_W(\vec{x})</m>. Then, applying <m>P</m> again, we have <m>P(P\vec{x}) = P(\operatorname{proj}_W(\vec{x})) = \operatorname{proj}_W(\operatorname{proj}_W(\vec{x})) = \operatorname{proj}_W(\vec{x}) = P\vec{x}</m>. Therefore, <m>P^2 = P</m>. In other words, projecting a vector onto a subspace twice is the same as projecting it once because after the first projection, the vector is already in the subspace, so projecting a second time doesn't move it.
             </p>
         </solution>
     </task>
@@ -128,17 +128,17 @@
     <task workspace="true">
         <statement>
             <p>
-                <em>True &#160;  / &#160;  False</em>: &#160; If <m>\vec{x} = \hat{x}</m> is the vecotr in <m>\mathbb{R}^n</m> which minimizes <m>|| A \vec{x} - \vec{b}|| </m>, then <m>\hat{x}</m> is a least-squares solution of <m>A \vec{x} = \vec{b}</m>.
+                <em>True &#160;  / &#160;  False</em>: &#160; If <m>\vec{x} = \hat{x}</m> is the vector in <m>\mathbb{R}^n</m> which minimizes <m>|| A \vec{x} - \vec{b}|| </m>, then <m>\hat{x}</m> is a least-squares solution of <m>A \vec{x} = \vec{b}</m>.
             </p>
         </statement>
         <hint>
             <p>
-                True
+                Think about the definition of a least-squares solution.
             </p>
         </hint>
         <solution>
             <p>
-                Solution text
+                <emph> True </emph>. If we wish to minimize <m> ||A\vec{x} - \vec{b}|| </m>, we should make <m> A\vec{x} = \operatorname{proj}_{\operatorname{Col}A}\vec{b}</m> by properties of the orthogonal projection. And this is exactly the least squares solution.
             </p>
         </solution>
     </task>
@@ -146,17 +146,17 @@
     <task workspace="true">
         <statement>
             <p>
-                <em>True &#160;  / &#160;  False</em>: &#160; If <m>W</m> is a 1-dimensional subspace of <m>\mathbb{R}^2</m> and <m>\text{proj}_W\vec{u} = \text{proj}_W\vec{v}</m>, then <m>\vec{u} = \vec{v}</m>.
+                <em>True &#160;  / &#160;  False</em>: &#160; If <m>W</m> is a 1-dimensional subspace of <m>\mathbb{R}^2</m> and <m>\operatorname{proj}_W\vec{u} = \operatorname{proj}_W\vec{v}</m>, then <m>\vec{u} = \vec{v}</m>.
             </p>
         </statement>
         <hint>
             <p>
-                False
+                Think about a picture.
             </p>
         </hint>
         <solution>
             <p>
-                Solution text
+                <emph> False </emph>. Let <m>W = \operatorname{Span}\left\{\begin{pmatrix} 1 \\ 0 \end{pmatrix}\right\}</m>, <m>\vec{u} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}</m>, and <m>\vec{v} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}</m>. Then <m>\operatorname{proj}_W\vec{u} = \operatorname{proj}_W\vec{v} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}</m>, but <m>\vec{u} \neq \vec{v}</m>.
             </p>
         </solution>
     </task>
@@ -176,17 +176,17 @@
     <task workspace="0.5in">
         <statement>
             <p>
-                <em>Possible &#160;  / &#160;  Impossible</em>: &#160; A <m>3 \times 3</m> orthogonal matrix <m>U</m> so that <m>\text{det}(U) = 2</m>.
+                <em>Possible &#160;  / &#160;  Impossible</em>: &#160; A <m>3 \times 3</m> orthogonal matrix <m>U</m> so that <m>\operatorname{det}(U) = 2</m>.
             </p>
         </statement>
         <hint>
             <p>
-                impossible.
+                If <m>U</m> is an orthogonal matrix, then <m>U^TU = I_n</m>. Now take a determinant of both sides of the equation.
             </p>
         </hint>
         <solution>
             <p>
-                Solution Text
+                <emph> Impossible </emph>. If <m> U </m> is an orthogonal matrix, then <m> \det{U} = \pm 1</m>.
             </p>
         </solution>
     </task>
@@ -199,12 +199,12 @@
         </statement>
         <hint>
             <p>
-                possible.
+                Consider <m> A </m> upper triangular with repeated eigenvalues.
             </p>
         </hint>
         <solution>
             <p>
-                Solution Text
+                <emph> Possible </emph>. For example, <m> A = \begin{bmatrix} 1 \amp 1 \\ 0 \amp 1 \end{bmatrix}</m> is invertible but not diagonalizable.
             </p>
         </solution>
     </task>
@@ -212,17 +212,17 @@
     <task workspace="0.5in">
         <statement>
             <p>
-                <em>Possible &#160;  / &#160;  Impossible</em>: &#160; A subspace <m>W</m> and a vector <m>\vec{y}</m> so that if <m>\hat{y} = \text{proj}_W(\vec{y})</m>, then <m>||\vec{y}|| = 5, ||\hat{y}|| = 4</m>, and <m>||\vec{y} - \hat{y}|| = 3</m>.
+                <em>Possible &#160;  / &#160;  Impossible</em>: &#160; A subspace <m>W</m> and a vector <m>\vec{y}</m> so that if <m>\hat{y} = \operatorname{proj}_W(\vec{y})</m>, then <m>||\vec{y}|| = 5, ||\hat{y}|| = 4</m>, and <m>||\vec{y} - \hat{y}|| = 3</m>.
             </p>
         </statement>
         <hint>
             <p>
-                possible.
+                Think about a right triangle.
             </p>
         </hint>
         <solution>
             <p>
-                Solution Text
+                <emph> Possible </emph>. For example, let <m>W = \operatorname{Span}\left\{\begin{pmatrix} 1 \\ 0 \end{pmatrix}\right\}</m> and <m>\vec{y} = \begin{pmatrix} 4 \\ 3 \end{pmatrix}</m>. Then <m>\hat{y} = \operatorname{proj}_W(\vec{y}) = \begin{pmatrix} 4 \\ 0 \end{pmatrix}</m>, so <m>||\vec{y}|| = 5</m>, <m>||\hat{y}|| = 4</m>, and <m>||\vec{y} - \hat{y}|| = ||\begin{pmatrix} 0 \\ 3 \end{pmatrix}|| = 3</m>. Geometrically, this is a right triangle with legs of length 4 and 3, and hypotenuse of length 5.
             </p>
         </solution>
     </task>
@@ -230,17 +230,17 @@
     <task workspace="0.5in">
         <statement>
             <p>
-                <em>Possible &#160;  / &#160;  Impossible</em>: &#160; A <m>5 \times 5</m> matrix with real entries that haas no real eigenvalues.
+                <em>Possible &#160;  / &#160;  Impossible</em>: &#160; A <m>5 \times 5</m> matrix with real entries that has no real eigenvalues.
             </p>
         </statement>
         <hint>
             <p>
-                impossible.
+                Complex eigenvalues come in conjugate pairs.
             </p>
         </hint>
         <solution>
             <p>
-                Solution Text
+                <emph> Impossible </emph>. If a matrix has real entries, then its complex eigenvalues come in conjugate pairs. Since 5 is odd, there must be at least one real eigenvalue.
             </p>
         </solution>
     </task>
@@ -259,21 +259,28 @@
         </p>
         
         <ol marker="(a)">
-            <li> <m>(\text{Col}(A))^{\perp} = \text{Nul}(A)</m> </li>
-            <li><m>\text{dim}(\text{Nul}(A)) = \text{dim}(\text{Nul}(A^T))</m></li>
-            <li><m>\text{dim}(\text{Col}(A)) + \text{dim}(\text{Nul}(A^T)) = m</m></li>
-            <li><m>(\text{Nul}(A))^{\perp} \subseteq \mathbb{R}^m</m></li>
+            <li> <m>(\operatorname{Col}(A))^{\perp} = \operatorname{Nul}(A)</m> </li>
+            <li><m>\operatorname{dim}(\operatorname{Nul}(A)) = \operatorname{dim}(\operatorname{Nul}(A^T))</m></li>
+            <li><m>\operatorname{dim}(\operatorname{Col}(A)) + \operatorname{dim}(\operatorname{Nul}(A^T)) = m</m></li>
+            <li><m>(\operatorname{Nul}(A))^{\perp} \subseteq \mathbb{R}^m</m></li>
         </ol>
 
     </statement>
-    <answer>
-        <p>
-            Option (c) is correct
-        </p>
-    </answer>
     <solution>
         <p>
-            Solution text
+            Option (c) is correct.
+        </p>
+        <p>
+            Option (a) is incorrect. The correct statement is <m>(\operatorname{Col}(A))^{\perp} = \operatorname{Nul}(A^T)</m>.
+        </p>
+        <p>
+            Option (b) is incorrect. Consider <m> A</m> as a <m>2 \times 3</m> matrix with rank 2. Then <m>\operatorname{dim}(\operatorname{Nul}(A)) = 1</m> and <m>\operatorname{dim}(\operatorname{Nul}(A^T)) = 0</m>.
+        </p>
+        <p>
+            Option (c) is correct. By the Rank-Nullity Theorem, <m>\operatorname{dim}(\operatorname{Col}(A^T)) + \operatorname{dim}(\operatorname{Nul}(A^T)) = m</m>. But since <m>\operatorname{dim}(\operatorname{Col}(A^T)) = \operatorname{dim}(\operatorname{Col}(A))</m>, we have <m>\operatorname{dim}(\operatorname{Col}(A)) + \operatorname{dim}(\operatorname{Nul}(A^T)) = m</m> as desired.
+        </p>
+        <p>
+            Option (d) is incorrect. The correct statement is <m>(\operatorname{Nul}(A))^{\perp} = \operatorname{Row}(A) \subseteq \mathbb{R}^n</m>.
         </p>
     </solution>
 
@@ -301,20 +308,28 @@
         <p>
             Suppose <m>\vec{u}</m> and <m>\vec{v}</m> are orthogonal vectors in <m>\mathbb{R}^n</m> and that <m>\vec{u}</m> is a unit vector. If <m>(2 \vec{u} + \vec{v}) \cdot (3 \vec{u} + 2 \vec{v}) = 14</m>, determine the length of <m>\vec{v}</m>.
         </p>
+        <sidebyside widths="60% 40%">
+        <p></p>
         <p>
             <md>
-                ||\vec{v}|| = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b  \end{bmatrix}$}$ }
+                ||\vec{v}|| = \framebox{$\phantom{$\begin{bmatrix} a \amp a  \\ b  \end{bmatrix}$}$ }
             </md>
         </p>
+        </sidebyside>
     </statement>
-    <answer>
-        <p>
-            <m>||\vec{v}|| = 2</m>
-        </p>
-    </answer>
     <solution>
         <p>
-            Solution text
+            <md>
+                <mrow> 14 = (2\vec{u} + \vec{v}) \cdot (3\vec{u} + 2\vec{v}) </mrow>
+                <mrow> = 6 ||\vec{u}||^2 + 4 \vec{u} \cdot \vec{v} + 3 \vec{v} \cdot \vec{u} + 2 ||\vec{v}||^2 </mrow>
+                <mrow> = 6 + 0 + 0 + 2 ||\vec{v}||^2 </mrow>
+                <mrow> = 6 + 2 ||\vec{v}||^2 </mrow>
+            </md>
+            <md>
+                \implies 14 = 6 + 2||\vec{v}||^2  \implies ||\vec{v}|| = 2
+            </md>
+            
+            
         </p>
     </solution>
     </problem>
@@ -331,22 +346,19 @@
 
             
         </p>
-
+        <sidebyside widths="60% 40%">
+        <p></p>
         <p>
             <md>
-                ||\vec{y}|| = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b  \end{bmatrix}$}$ }
+                ||\vec{y}|| = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b  \end{bmatrix}$}$ }
             </md>
         </p>
+        </sidebyside>
     </statement>
 
-     <answer>
-        <p>
-            <m>||\vec{y}|| = 3</m>
-        </p>
-    </answer>
     <solution>
         <p>
-            Solution text
+            We observe <m> \begin{pmatrix} \frac{1}{\sqrt{11}} \amp -\frac{1}{\sqrt{2}} \amp \frac{3}{\sqrt{22}} \\ \frac{3}{\sqrt{11}} \amp 0 \amp - \frac{2}{\sqrt{22}} \\ \frac{1}{\sqrt{11}} \amp \frac{1}{\sqrt{2}} \amp \frac{3}{\sqrt{22}} \end{pmatrix} </m> is orthogonal, so we can compute <m>||\vec{y}|| = ||\begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}|| = \sqrt{2^2 + (-1)^2 + 2^2} = \sqrt{9} = 3</m>.
         </p>
     </solution>
     </problem>
@@ -360,21 +372,29 @@
         <p>
             <m>\textit{Note: You may leave your eigenvalue in the form } \frac{a+bi}{c+di}</m>
         </p>
+        <sidebyside widths = "60% 40%">
+        <p></p>
         <p>
             <md>
                 \lambda = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b  \end{bmatrix}$}$ }
             </md>
             
         </p>
+        </sidebyside>
     </statement>
-    <answer>
-        <p>
-            <m>\lambda = 1 + 2i</m>
-        </p>
-    </answer>
     <solution>
         <p>
-            Solution text
+            We compute
+            <md>
+                A\vec{v} = \begin{bmatrix} 3 \amp -2 \\ 4 \amp -1 \end{bmatrix} \begin{bmatrix} i \\ 1+i \end{bmatrix} = \begin{bmatrix} 3i - 2(1+i) \\ 4i - (1+i) \end{bmatrix} = \begin{bmatrix} -2 +i \\ -1+3i \end{bmatrix}
+            </md>
+            <md>
+                \lambda \vec{v} = \lambda \begin{bmatrix} i \\ 1+i \end{bmatrix}
+            </md>
+            So we want <m> -2 + i = \lambda i </m> or
+            <md>
+                \lambda = \frac{-2 + i}{i} = \frac{(-2+i)(-i)}{i(-i)} = \frac{2i + 1}{1} = 1 + 2i
+            </md>
         </p>
     </solution>
 </problem>
@@ -390,21 +410,31 @@
                 Q = \frac{1}{2} \begin{bmatrix} 1 \amp 1 \\ 1 \amp -1 \\ 1 \amp 1 \\ 1 \amp -1 \end{bmatrix}, R = \begin{bmatrix} 1 \amp -2 \\ 0 \amp 1 \end{bmatrix}, \vec{b} = \begin{bmatrix} 4 \\ 1 \\ 0 \\ 1 \end{bmatrix}
             </md>
             Compute the least squares solution to <m>A \vec{x} = \vec{b}</m>
-
+        </p>
+        <sidebyside widths="60% 40%">
+        <p></p>
+        <p>
             <md>
                 \hat{x} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b  \end{bmatrix}$}$ }
             </md>
         
         </p>
+        </sidebyside>
     </statement>
-    <answer>
-        <p>
-            <m> \hat{x} = \begin{bmatrix} 5 \\ 1 \end{bmatrix}</m>
-        </p>
-    </answer>
     <solution>
         <p>
-            Solution text.
+            We find the least-squares solution as 
+            <md>
+                \hat{x} = R^{-1}Q^T\vec{b}
+                
+            </md>
+            <md> = \frac{1}{2} \begin{bmatrix} 1 \amp 2
+                \\ 0 \amp 1 \end{bmatrix} \begin{bmatrix} 1 \amp 1 \amp 1 \amp 1 \\ 1 \amp -1 \amp 1 \amp -2 \end{bmatrix} \begin{bmatrix} 4 \\ 1 \\ 0 \\ 1 \end{bmatrix}
+            </md>
+            <md>
+                = \frac{1}{2} \begin{bmatrix} 1 \amp 2 \\ 0 \amp 1 \end{bmatrix} \begin{bmatrix} 6 \\ 2 \end{bmatrix} = \begin{bmatrix} 5 \\ 1 \end{bmatrix}
+            </md>
+            
         </p>
     </solution>
 </problem>
@@ -413,22 +443,32 @@
 
     <statement>
         <p>
-            (3 points) Let <m>W = \text{Span} \left\{ \begin{pmatrix}1 \\ 0 \\ 1 \\ 0 \end{pmatrix}, \begin{pmatrix}1 \\ 2 \\ 1 \\ 0\end{pmatrix} \right\}</m>. Find a basis <m>\mathcal{B}</m> for <m>W^{\perp}</m>, the orthogonal complement of <m>W</m>.
-        
+            (3 points) Let <m>W = \operatorname{Span} \left\{ \begin{pmatrix}1 \\ 0 \\ 1 \\ 0 \end{pmatrix}, \begin{pmatrix}1 \\ 2 \\ 1 \\ 0\end{pmatrix} \right\}</m>. Find a basis <m>\mathcal{B}</m> for <m>W^{\perp}</m>, the orthogonal complement of <m>W</m>.
+        </p>
+        <sidebyside widths="40% 60%">
+        <p></p>
+        <p>
             <md>
                 \mathcal{B} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \amp a \amp a  \\ b  \\ c \\ d \\ e \\ f \end{bmatrix}$}$ }
             </md>
         </p>
-
+        </sidebyside>
     </statement>
-    <answer>
-        <p>
-            <md>\mathcal{B} = \left\{ \begin{pmatrix} 1 \\ 0 \\ -1 \\ 0 \end{pmatrix},\begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix} \right\}</md>
-        </p>
-    </answer>
     <solution>
         <p>
-            Solution text.
+            We can write <m>W = \operatorname{Col}(A)</m> where <m>A = \begin{bmatrix} 1 \amp 1 \\ 0 \amp 2 \\ 1 \amp 1 \\ 0 \amp 0 \end{bmatrix}</m>. Then <m>W^{\perp} = \operatorname{Nul}(A^T)</m>. We compute
+            <md>
+                A^T = \begin{bmatrix} 1 \amp 0 \amp 1 \amp 0 \\ 1 \amp 2 \amp 1 \amp 0 \end{bmatrix}
+            </md>
+            <md>
+                \begin{bmatrix} 1 \amp 0 \amp 1 \amp 0 \\ 1 \amp 2 \amp 1 \amp 0 \end{bmatrix} \sim \begin{bmatrix} 1 \amp 0 \amp 1 \amp 0 \\ 0 \amp 2 \amp 0 \amp 0 \end{bmatrix} \sim \begin{bmatrix} 1 \amp 0 \amp 1 \amp 0 \\ 0 \amp 1 \amp 0 \amp 0 \end{bmatrix}
+            </md>
+            <md>
+                \implies \operatorname{Nul}(A^T) = \operatorname{Span} \left\{ \begin{pmatrix} -1 \\ 0 \\ 1 \\ 0 \end{pmatrix}, \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix} \right\}
+            </md>
+            <md>
+                \implies \mathcal{B} = \left\{ \begin{pmatrix} -1 \\ 0 \\ 1 \\ 0 \end{pmatrix}, \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix} \right\}
+            </md>
         </p>
     </solution>
 </problem>
@@ -443,24 +483,27 @@
                 
             </p>
             <p>
-                Find the orthogonal projection <m>\hat{y}</m> of <m>\vec{y}</m> to <m>W = \text{Col}(A)</m>.
-
+                Find the orthogonal projection <m>\hat{y}</m> of <m>\vec{y}</m> to <m>W = \operatorname{Col}(A)</m>.
+            </p>
+            <sidebyside widths="60% 40%">
+            <p></p>
+            <p>
                 <md>
-                    \hat{y} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \amp a \amp a  \\ b  \\ c \\ d \\ e \\ f \end{bmatrix}$}$ }
+                    \hat{y} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b  \\ c \\ d \end{bmatrix}$}$ }
                 </md>
                 
             </p>
+            </sidebyside>
         </statement>
-        <answer>
-            <p>
-                <md>
-                    \hat{y} = \frac{2}{3} \begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}
-                </md>
-            </p>
-        </answer>
         <solution>
             <p>
-                Solution text 
+                We note that the columns of <m>A</m> are orthogonal, so we can compute the orthogonal projection as
+                <md>
+                    \hat{y} = \operatorname{proj}_{\vec{a_1}}(\vec{y}) + \operatorname{proj}_{\vec{a_2}}(\vec{y}) = \frac{\vec{y} \cdot \vec{a_1}}{\vec{a_1} \cdot \vec{a_1}} \vec{a_1} + \frac{\vec{y} \cdot \vec{a_2}}{\vec{a_2} \cdot \vec{a_2}} \vec{a_2} 
+                </md>
+                <md> 
+                    = \frac{2}{3} \begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix} + \frac{0}{2} \begin{bmatrix} -1 \\ 0 \\ 1 \end{bmatrix} = \frac{2}{3} \begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix}
+                </md>
             </p>
         </solution>
     </problem>
@@ -469,24 +512,23 @@
         <statement>
             <p>
                 Find the orthogonal projection of <m>y^{\perp}</m> of <m>\vec{y}</m> to <m>W^{\perp}</m>.
-
+            </p>
+            <sidebyside widths="60% 40%">
+            <p></p>
+            <p>
                 <md>
-                    y^{\perp} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \amp a \amp a  \\ b  \\ c \\ d \\ e \\ f \end{bmatrix}$}$ }
+                    y^{\perp} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b  \\ c \\ d \end{bmatrix}$}$ }
                 </md>
                 
             </p>
+            </sidebyside>
         </statement>
-
-        <answer>
-            <p>
-                <md>
-                    y^{\perp} = \frac{1}{3} \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}
-                </md>
-            </p>
-        </answer>
         <solution>
             <p>
-                Solution text 
+                <md>
+                    y^{\perp} = \vec{y} - \hat{y} = \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} - \frac{2}{3} \begin{bmatrix} 1 \\ -1 \\ 1 \end{bmatrix} = \frac{1}{3}\begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}
+                </md>
+                 
             </p>
         </solution>
         
@@ -498,24 +540,21 @@
                 Find the distance from <m>\vec{y}</m> to <m>W</m>.
 
                 <m>\textit{Hint: The distance between a vector } \vec{v} \textit{ and a subspace } W \textit{ is } ||\vec{v} - \vec{w}|| \textit{ where } \vec{w} \textit{ is the vector in } W \textit{ which is closest to } \vec{v}.</m>
-
+            </p>
+            <sidebyside widths="50% 50%">
+            <p></p>
+            <p>
                 <md>
-                    \text{distance}(\vec{y}, W) = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \amp a \amp a  \\ b  \\ c \\ d \\ e \\ f \end{bmatrix}$}$ }
+                    \operatorname{dist}(\vec{y}, W) = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a  \\ b  \\ c \end{bmatrix}$}$ }
                 </md>
                 
             </p>
+            </sidebyside>
         </statement>
 
-        <answer>
-            <p>
-                <md>
-                    \text{distance}(\vec{y}, W) = \frac{\sqrt{6}}{3}
-                </md>
-            </p>
-        </answer>
         <solution>
             <p>
-                Solution text 
+                We have <m>\operatorname{distance}(\vec{y}, W) = ||\vec{y} - \hat{y}|| = ||y^{\perp}|| = \left\|\frac{1}{3}\begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}\right\| = \frac{1}{3} \sqrt{1^2 + 2^2 + 1^2} = \frac{\sqrt{6}}{3}</m>
             </p>
         </solution>
         
@@ -534,9 +573,9 @@
             <p>
                 Suppose that 
                 <md>
-                    \vec{x_1} = \begin{pmatrix} 1 \\  -1 \\ 0 \\ 1 \end{pmatrix}, \vec{x_2} = \begin{pmatrix} 2 \\ 0 \\ 0 \\ 1 \end{pmatrix}, \vec{x_3} = \begin{pmatrix} 1 \\ 1 \\ 0 \\ -3 \end{pmatrix}.
+                    \vec{x}_1 = \begin{pmatrix} 1 \\  -1 \\ 0 \\ 1 \end{pmatrix}, \vec{x}_2 = \begin{pmatrix} 2 \\ 0 \\ 0 \\ 1 \end{pmatrix}, \vec{x}_3 = \begin{pmatrix} 1 \\ 1 \\ 0 \\ -3 \end{pmatrix}.
                 </md>
-                (a) Find an orthogonal basis <m>\mathcal{B}</m> for the subspace <m>W = \text{Span} = \{\vec{x_1},\vec{x_2}, \vec{x_3} \}</m>
+                (a) Find an orthogonal basis <m>\mathcal{B}</m> for the subspace <m>W = \operatorname{Span} = \{\vec{x}_1,\vec{x}_2, \vec{x}_3 \}</m>
 
                 <md>
                     \mathcal{B} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \amp a \amp a  \\ b  \\ c \\ d \\ e \\ f \end{bmatrix}$}$ }
@@ -544,17 +583,32 @@
                 
             </p>
         </statement>
-        <answer>
-            <p>
-                <md>
-                    \mathcal{B} = \left\{ \begin{bmatrix} 1 \\ -1 \\ 0 \\ 1 \end{bmatrix},\begin{bmatrix} 1 \\ 1 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 1 \\ -1 \\ 0 \\ -2 \end{bmatrix} \right\}
-                </md>
-                
-            </p>
-        </answer>
         <solution>
             <p>
-                Solution text
+                We can use the Gram-Schmidt process to find an orthogonal basis for <m>W</m>. Let <m>\vec{v}_1 = \vec{x}_1</m>, <m>\vec{v}_2 = \vec{x}_2 - \operatorname{proj}_{\vec{v}_1}(\vec{x}_2)</m>, and <m>\vec{v}_3 = \vec{x}_3 - \operatorname{proj}_{\vec{v}_1}(\vec{x}_3) - \operatorname{proj}_{\vec{v}_2}(\vec{x}_3)</m>.
+                <md>
+                    \vec{v}_2 = \vec{x}_2 -\operatorname{proj}_{\vec{v}_1}(\vec{x}_2) = \vec{x}_2 - \frac{\vec{x}_2 \cdot \vec{v}_1}{\vec{v}_1 \cdot \vec{v}_1} \vec{v}_1 
+                </md>
+                <md>
+                    = \begin{bmatrix} 2 \\ 0 \\ 0 \\ 1 \end{bmatrix} - \frac{\begin{pmatrix} 2 \\ 0 \\ 0 \\ 1 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ -1 \\ 0 \\ 1 \end{pmatrix}}{\begin{pmatrix} 1 \\ -1 \\ 0 \\ 1 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ -1 \\ 0 \\ 1 \end{pmatrix}} \begin{pmatrix} 1 \\ -1 \\ 0 \\ 1 \end{pmatrix}
+                </md>
+                <md>
+                    = \begin{bmatrix} 2 \\ 0 \\ 0 \\ 1 \end{bmatrix} - \begin{bmatrix} 1 \\ -1 \\ 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 1 \\ 0 \\ 0 \end{bmatrix}
+                </md>
+                <md>
+                    \vec{v}_3 = \vec{x}_3 - \operatorname{proj}_{\vec{v}_1}(\vec{x}_3) - \operatorname{proj}_{\vec{v}_2}(\vec{x}_3)
+                </md>
+                <md>
+                    = \begin{bmatrix} 1 \\ 1 \\ 0 \\ -3 \end{bmatrix} - \frac{1 - 1 - 3}{1 + 1 + 1} \begin{pmatrix} 1 \\ -1 \\ 0 \\ 1 \end{pmatrix} - \frac{1 + 1}{1 + 1} \begin{pmatrix} 1 \\ 1 \\ 0 \\ 0 \end{pmatrix}
+                </md>
+                <md>
+                    = \begin{bmatrix} 1 \\ 1 \\ 0 \\ -3 \end{bmatrix} + \begin{bmatrix} 1 \\ -1 \\ 0 \\ 1 \end{bmatrix} - \begin{bmatrix} 1 \\ 1 \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} 1 \\ -1 \\ 0 \\ -2 \end{bmatrix}
+                </md>
+                
+                And so our orthogonal basis is
+                <md>
+                    \mathcal{B} = \left\{ \begin{pmatrix} 1 \\ -1 \\ 0 \\ 1 \end{pmatrix}, \begin{pmatrix} 1 \\ 1 \\ 0 \\ 0 \end{pmatrix}, \begin{pmatrix} 1 \\ -1 \\ 0 \\ -2 \end{pmatrix} \right\}
+                </md>
             </p>
         </solution>
     </problem>
@@ -562,27 +616,37 @@
     <problem workspace="1.5in">
         <statement>
             <p>
-                (b) Find the orthonormal basis <m>\mathcal{C}</m> for the subspace <m>W = \{\vec{x_1},\vec{x_2}, \vec{x_3} \}</m>
+                (b) Find the orthonormal basis <m>\mathcal{C}</m> for the subspace <m>W = \{\vec{x}_1,\vec{x}_2, \vec{x}_3 \}</m>
 
                 <m>\textit{Hint: You may use your answer to part (a)}</m>
-
+            </p>
+            <sidebyside widths="50% 50%">
+            <p></p>
+            <p>
                 <md>
                     \mathcal{C} = \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \amp a \amp a  \\ b  \\ c \\ d \\ e \\ f \end{bmatrix}$}$ }
                 </md>
                 
             </p>
+            </sidebyside>
         </statement>
-        <answer>
-            <p>
-                <md>
-                    \mathcal{C} = \left\{ \frac{1}{\sqrt{3}}\begin{bmatrix} 1 \\ -1 \\ 0 \\ 1 \end{bmatrix}, \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \\ 0 \\ 0 \end{bmatrix}, \frac{1}{\sqrt{6}}\begin{bmatrix} 1 \\ -1 \\ 0 \\ -2 \end{bmatrix} \right\}
-                </md>
-                
-            </p>
-        </answer>
         <solution>
             <p>
-                Solution text 
+                We can normalize the vectors in <m>\mathcal{B}</m> to get an orthonormal basis for <m>W</m>. We have
+                <md>
+                    ||\begin{pmatrix} 1 \\ -1 \\ 0 \\ 1 \end{pmatrix}|| = \sqrt{1 + 1 + 0 + 1} = \sqrt{3}
+                </md>
+                <md>
+                    ||\begin{pmatrix} 1 \\ 1 \\ 0 \\ 0 \end{pmatrix}|| = \sqrt{1 + 1 + 0 + 0} = \sqrt{2}
+                </md>
+                <md>
+                    ||\begin{pmatrix} 1 \\ -1 \\ 0 \\ -2 \end{pmatrix}|| = \sqrt{1 + 1 + 0 + 4} = \sqrt{6}
+                </md>
+                
+                So our orthonormal basis is
+                <md>
+                    \mathcal{C} = \left\{ \frac{1}{\sqrt{3}} \begin{pmatrix} 1 \\ -1 \\ 0 \\ 1 \end{pmatrix}, \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 1 \\ 0 \\ 0 \end{pmatrix}, \frac{1}{\sqrt{6}} \begin{pmatrix} 1 \\ -1 \\ 0 \\ -2 \end{pmatrix} \right\}
+                </md>
             </p>
         </solution>
     </problem>
@@ -599,30 +663,32 @@
         </introduction>
         <statement>
             <p>
-                (4 points) Find a matrix <m>A \in \mathbb{R}^{2 \times 2 }</m> such that <m>\vec{v_1}</m> is an eigenvector of <m>A</m> with eigenvalue <m>\lambda_1 = 2</m>, and <m>\vec{v_2}</m> is an eigenvector of <m>A</m> with eigenvalue <m>\lambda_2 = -1</m>.
+                (4 points) Find a matrix <m>A \in \mathbb{R}^{2 \times 2 }</m> such that <m>\vec{v}_1</m> is an eigenvector of <m>A</m> with eigenvalue <m>\lambda_1 = 2</m>, and <m>\vec{v}_2</m> is an eigenvector of <m>A</m> with eigenvalue <m>\lambda_2 = -1</m>.
 
                 <md>
-                    \vec{v_1} = \begin{pmatrix} 2 \\ 5 \end{pmatrix}, \vec{v_2} = \begin{pmatrix} 1 \\ 3 \end{pmatrix}
+                    \vec{v}_1 = \begin{pmatrix} 2 \\ 5 \end{pmatrix}, \quad \vec{v}_2 = \begin{pmatrix} 1 \\ 3 \end{pmatrix}
                 </md>
                  
-
+            </p>
+            <sidebyside widths="60% 40%">
+            <p></p>
+            <p>
                 <md>
-                    A =  \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \amp a \amp a \\ b \\ c \\ d \\ e \\f  \end{bmatrix}$}$ }
+                    A =  \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \\ b \\ c  \end{bmatrix}$}$ }
                 </md>
                 
             </p>
+            </sidebyside>
         </statement>
-        <answer>
-            <p>
-                <md>
-                    A = \begin{bmatrix} 17 \amp -6 \\ 45 \amp -16 \end{bmatrix}
-
-                </md>
-            </p>
-        </answer>
         <solution>
             <p>
-                Solution text
+                We can write <m>A = PDP^{-1}</m> where <m>P = \begin{bmatrix} 2 \amp 1 \\ 5 \amp 3 \end{bmatrix}</m> and <m>D = \begin{bmatrix} 2 \amp 0 \\ 0 \amp -1 \end{bmatrix}</m>. Then we have
+                <md>
+                    A = PDP^{-1} = \begin{bmatrix} 2 \amp 1 \\ 5 \amp 3 \end{bmatrix} \begin{bmatrix} 2 \amp 0 \\ 0 \amp -1 \end{bmatrix} \begin{bmatrix} 3 \amp -1 \\ -5 \amp 2\end{bmatrix}
+                </md>
+                <md>
+                    = \begin{bmatrix} 2 \amp 1 \\ 5 \amp 3 \end{bmatrix} \begin{bmatrix} 6 \amp -2 \\ 5 \amp -2 \end{bmatrix} = \begin{bmatrix} 17 \amp -6 \\ 45 \amp -16 \end{bmatrix}
+                </md>
             </p>
         </solution>
         </problem>
@@ -640,29 +706,29 @@
                 
                 Find <m>a, b, </m> and <m>c</m>.
             <md>
-                a = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b  \end{bmatrix}$}$ } \text{    } b = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b  \end{bmatrix}$}$ } \text{    } c = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b  \end{bmatrix}$}$ } 
+                a = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b  \end{bmatrix}$}$ } \quad b = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b  \end{bmatrix}$}$ } \quad c = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b  \end{bmatrix}$}$ } 
             </md>
             
             
            </p> 
         </statement>
-
-        <answer>
-            <p>
-                <md>
-                    a = -6
-                </md>
-                <md>
-                    b = 3
-                </md>
-                <md>
-                    c = 2
-                </md> 
-            </p>
-        </answer>
         <solution>
             <p>
-                Solution text
+                From the first columns of <m>P</m> and <m> D</m>, we have
+                <md>
+                    A \begin{bmatrix} 1 \\ 1 \end{bmatrix} = c \begin{bmatrix} 1 \\ 1 \end{bmatrix} \implies \begin{bmatrix} -2 \amp 4 \\ a \amp 8 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} c \\ c \end{bmatrix}
+                </md>
+                <md>
+                    \implies \begin{bmatrix} 2 \\ a+8 \end{bmatrix} = \begin{bmatrix} c \\ c \end{bmatrix} \implies c = 2, a = -6
+                </md>
+                and from the second columns of <m>P</m> and <m>D</m>, we have
+                <md>
+                    A \begin{bmatrix} 2 \\ b \end{bmatrix} = 4 \begin{bmatrix} 2 \\ b \end{bmatrix} \implies \begin{bmatrix} -2 \amp 4 \\ -6 \amp 8 \end{bmatrix} \begin{bmatrix} 2 \\ b \end{bmatrix} = \begin{bmatrix} 8 \\ 4b \end{bmatrix}
+                </md>
+                <md>
+                    \implies \begin{bmatrix} -4 + 4b \\ -12 + 8b \end{bmatrix} = \begin{bmatrix} 8 \\ 4b \end{bmatrix} \implies b = 3
+                </md>
+                So we have <m>a = -6, b = 3, c = 2</m>.
             </p>
         </solution>
     </problem>
@@ -696,24 +762,29 @@
         <statement>
             <p>
                 What is the augmented matrix <m>\left [ A \ \rvert \ \vec b \right]</m> for this least squares problem?
-
+            </p>
+            <sidebyside widths="60% 40%">
+            <p></p>
+            <p>
                 <md>
                     \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \amp a \amp a \\ b \\ c \\ d \\ e \\f  \end{bmatrix}$}$ }
                 </md>
                 
             </p>
+            </sidebyside>
         </statement>
-        <answer>
-            <p>
-                <md>
-                     \begin{bmatrix} -1 \amp 1 \amp \rvert \amp  4 \\ 1 \amp 1 \amp \rvert \amp  3 \\ 1 \amp 1 \amp \rvert \amp 1 \end{bmatrix}
-
-                </md>
-            </p>
-        </answer>
         <solution>
             <p>
-                Solution text
+                <md>
+                    <mrow> 4 = \frac{\alpha}{1-2} + \beta \implies 4 = -\alpha + \beta </mrow>
+                    <mrow> 3 = \frac{\alpha}{1+0} + \beta \implies 3 = \alpha + \beta </mrow>
+                    <mrow> 1 = \frac{\alpha}{1+0} + \beta \implies 1 = \alpha + \beta </mrow>
+                </md>
+                <md>
+                    \implies \begin{bmatrix} -1 \amp 1 \amp \rvert \amp 4 \\ 1 \amp 1 \amp \rvert \amp 3 \\ 1 \amp 1 \amp \rvert \amp 1 \end{bmatrix}
+                </md>
+                
+                
             </p>
         </solution>
         </problem>
@@ -724,24 +795,31 @@
         <statement>
             <p>
                 What is the augmented matrix for the normal equations for this least squares problem?
-
+            </p>
+            <sidebyside widths="60% 40%">
+            <p></p>
+            <p>
                 <md>
                     \framebox{$\phantom{$\begin{bmatrix} a \amp a \amp a \amp a \amp a \\ b \\ c \\ d \\ e \\f  \end{bmatrix}$}$ }
                 </md>
                 
             </p>
+            </sidebyside>
         </statement>
-        <answer>
-            <p>
-                <md>
-                     \begin{bmatrix} 3 \amp 1 \amp \rvert \amp  0 \\ 1 \amp 3 \amp \rvert \amp  8\end{bmatrix}
-
-                </md>
-            </p>
-        </answer>
         <solution>
             <p>
-                Solution text
+                <md>
+                    A = \begin{bmatrix} -1 \amp 1 \\ 1 \amp 1 \\ 1 \amp 1 \end{bmatrix}, \quad \vec{b} = \begin{bmatrix} 4 \\ 3 \\ 1 \end{bmatrix}, \quad A^T = \begin{bmatrix} -1 \amp 1 \amp 1 \\ 1 \amp 1 \amp 1 \end{bmatrix}
+                </md>
+                <md>
+                    A^TA = \begin{bmatrix} -1 \amp 1 \amp 1 \\ 1 \amp 1 \amp 1 \end{bmatrix} \begin{bmatrix} -1 \amp 1 \\ 1 \amp 1 \\ 1 \amp 1 \end{bmatrix} = \begin{bmatrix} 3 \amp 1 \\ 1 \amp 3 \end{bmatrix}
+                </md>
+                <md>
+                    A^T\vec{b} = \begin{bmatrix} -1 \amp 1 \amp 1 \\ 1 \amp 1 \amp 1 \end{bmatrix} \begin{bmatrix} 4 \\ 3 \\ 1 \end{bmatrix} = \begin{bmatrix} 0 \\ 8 \end{bmatrix}
+                </md>
+                <md>
+                    \implies \begin{bmatrix} 3 \amp 1 \amp \rvert \amp 0 \\ 1 \amp 3 \amp \rvert \amp 8 \end{bmatrix}
+                </md>
             </p>
         </solution>
     </problem>
@@ -754,26 +832,23 @@
                 Find a least-squares solution to the linear system from (a) to determine the parameters of <m>\alpha</m> and <m>\beta</m> of the best fitting curve.
 
                 <md>
-                    \alpha = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b  \end{bmatrix}$}$ }, \beta = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b  \end{bmatrix}$}$ }
+                    \alpha = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b  \end{bmatrix}$}$ }, \quad \beta = \framebox{$\phantom{$\begin{bmatrix} a \amp a \\ b  \end{bmatrix}$}$ }
                 </md>
                 
             </p>
         </statement>
-        <answer>
-            <p>
-                <md>
-                     \alpha = -1
-
-                </md>
-                <md>
-                    \beta = 3
-                </md>
-                
-            </p>
-        </answer>
         <solution>
             <p>
-                Solution text
+                <md>
+                    \begin{bmatrix} 3 \amp 1 \amp \rvert \amp 0 \\ 1 \amp 3 \amp \rvert \amp 8 \end{bmatrix} {\large \sim} \begin{bmatrix} 3 \amp 1 \amp \rvert \amp 0 \\ 0 \amp 8/3 \amp \rvert \amp 8 \end{bmatrix} {\large \sim} \begin{bmatrix} 3 \amp 1 \amp \rvert \amp 0 \\ 0 \amp 1 \amp \rvert \amp 3 \end{bmatrix} 
+                </md>
+                <md>
+                    {\large \sim} \begin{bmatrix} 3 \amp 0 \amp \rvert \amp -3 \\ 0 \amp 1 \amp \rvert \amp 3\end{bmatrix} {\large \sim} \begin{bmatrix} 1 \amp 0 \amp \rvert \amp -1 \\ 0 \amp 1 \amp \rvert \amp 3\end{bmatrix}
+                </md>
+                <md>
+                    \implies \alpha = -1, \quad \beta = 3
+                </md>
+                
             </p>
         </solution>
     </problem>
